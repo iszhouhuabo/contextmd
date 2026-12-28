@@ -1,0 +1,3 @@
+[advisories]
+# Report all dependency security advisories.
+ignore = []

@@ -1,0 +1,11 @@
+* text=auto eol=lf
+src/lib/richClipboard.ts text diff
+
+*.icns binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

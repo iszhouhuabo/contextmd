@@ -1,0 +1,297 @@
+/* ---------- Shared image / Mermaid / table preview ---------- */
+.preview-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: color-mix(in srgb, #000 45%, transparent);
+  backdrop-filter: blur(2px);
+  animation: preview-fade 0.12s ease;
+}
+
+.preview-panel {
+  width: min(96vw, 1600px);
+  height: min(90vh, 1080px);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition:
+    width 0.16s ease,
+    height 0.16s ease,
+    border-radius 0.16s ease;
+}
+
+.preview-backdrop.is-maximized {
+  padding: 8px;
+}
+
+.preview-backdrop.is-maximized .preview-panel {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+
+.preview-header {
+  min-width: 0;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex: 0 0 48px;
+  gap: 8px;
+  padding: 0 10px 0 16px;
+}
+
+.preview-title {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.preview-tools {
+  min-width: 0;
+  margin-left: auto;
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.preview-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--bg-hover);
+}
+
+.preview-tools button,
+.preview-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.preview-tools button:hover:not(:disabled),
+.preview-tools button.is-active {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.preview-tools button.is-active {
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.preview-tools button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.preview-close {
+  flex: 0 0 30px;
+  color: var(--text-muted);
+}
+
+.preview-close:hover {
+  background: var(--bg-active);
+  color: var(--text);
+}
+
+.preview-tools svg,
+.preview-close svg {
+  height: 16px;
+  width: 16px;
+}
+
+.preview-scale {
+  color: var(--text-muted);
+  font-size: 12px;
+  min-width: 42px;
+  text-align: center;
+}
+
+.preview-viewport {
+  background: var(--bg);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.preview-viewport.is-pan,
+.preview-viewport.is-space-pan {
+  cursor: grab;
+  user-select: none;
+}
+
+.preview-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.preview-viewport.is-zoom {
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.preview-stage {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.preview-content-frame {
+  position: relative;
+  flex: none;
+}
+
+.preview-content {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: top left;
+}
+
+.preview-graphic-content {
+  padding: 0;
+  background: var(--code-card-bg, #fff);
+}
+
+.preview-graphic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.preview-table-content {
+  display: inline-block;
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+
+.preview-viewport.is-pan .preview-table-content,
+.preview-viewport.is-space-pan .preview-table-content,
+.preview-viewport.is-zoom .preview-table-content {
+  user-select: none;
+}
+
+@media (max-width: 760px) {
+  .preview-backdrop {
+    padding: 12px;
+  }
+
+  .preview-panel {
+    width: 100%;
+    height: 100%;
+  }
+
+  .preview-title {
+    display: none;
+  }
+
+  .preview-header {
+    padding-left: 8px;
+  }
+
+  .preview-tools {
+    overflow-x: auto;
+  }
+}
+
+@keyframes preview-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Outline drag ─────────────────────────────────────────────────────────── */
+/* Absolutely positioned so the handle never pushes the text right */
+.outline-drag-handle {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 11px;
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.outline-item:hover .outline-drag-handle {
+  opacity: 1;
+  pointer-events: auto;
+}
+.outline-item.drop-target {
+  border-top: 2px solid var(--accent);
+}
+
+body.outline-pointer-dragging,
+body.outline-pointer-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+/* ── File tree reveal flash ───────────────────────────────────────────────── */
+@keyframes reveal-flash {
+  0% {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+.tree-row.reveal-flash {
+  animation: reveal-flash 1.6s ease-out forwards;
+}
+
+/* Settings textarea */
+.settings-textarea {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 7px 10px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  min-width: 0;
+  resize: vertical;
+  outline: none;
+  line-height: 1.6;
+}
+.settings-textarea:focus {
+  border-color: var(--accent);
+}
+/* 滚动条外观由 foundation.css 统一定义；这里原有一份未加作用域的全局副本，
+   因为加载顺序在后而实际覆盖了全局设置，已移除。 */

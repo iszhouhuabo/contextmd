@@ -1,0 +1,22 @@
+[package]
+name = "contextmd-core"
+version = "0.1.0-beta.1"
+edition = "2021"
+rust-version = "1.91"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+blake3 = "=1.8.5"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.157"
+tempfile = "=3.27.0"
+walkdir = "=2.5.0"
+notify = "=8.2.0"
+tantivy = { version = "=0.26.2", default-features = false, features = ["mmap", "lz4-compression"] }
+
+[target.'cfg(unix)'.dependencies]
+xattr = "=1.6.1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }

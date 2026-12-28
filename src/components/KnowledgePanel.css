@@ -1,0 +1,320 @@
+.contextmd-space-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 9px 10px 8px;
+  border-bottom: 1px solid var(--border-color, #8884);
+  font-size: 12px;
+}
+.contextmd-space-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  flex: 1;
+  white-space: nowrap;
+}
+.contextmd-space-caption {
+  flex-basis: 100%;
+  font-size: 11px;
+  opacity: 0.65;
+  line-height: 1.45;
+}
+.contextmd-space-link,
+.contextmd-space-icon {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.contextmd-space-link {
+  color: #647fe2;
+  font-weight: 600;
+}
+.contextmd-space-icon {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+.contextmd-active-badge,
+.contextmd-neutral-badge {
+  font-size: 11px;
+  border-radius: 20px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.contextmd-active-badge {
+  color: #26956a;
+  background: #26956a19;
+}
+.contextmd-neutral-badge {
+  color: inherit;
+  background: #80808020;
+}
+.knowledge-init-dialog {
+  width: min(520px, 90vw);
+  padding: 24px !important;
+  border-radius: 14px;
+}
+.knowledge-init-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.knowledge-init-heading h2 {
+  font-size: 19px;
+  margin: 0 0 4px;
+}
+.knowledge-init-heading p {
+  margin: 0;
+  opacity: 0.7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.knowledge-init-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  background: #6385ef20;
+  color: #6385ef;
+}
+.knowledge-init-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin: 18px 0;
+  border-radius: 7px;
+  background: #8881;
+  font-size: 12px;
+}
+.knowledge-init-path svg {
+  flex-shrink: 0;
+}
+.knowledge-init-path span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.knowledge-init-actions {
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+}
+.contextmd-setting-current,
+.contextmd-grant-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  background: #8881;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.contextmd-setting-current > div,
+.contextmd-grant-list > div > div {
+  min-width: 0;
+}
+.contextmd-setting-current small,
+.contextmd-grant-list small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  margin-top: 4px;
+}
+.contextmd-grant-list {
+  display: grid;
+  gap: 6px;
+}
+.contextmd-mcp-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contextmd-config-preview {
+  margin: 0;
+  padding: 10px;
+  border-radius: 6px;
+  background: #8881;
+  font-size: 11px;
+  overflow: auto;
+  max-height: 180px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.contextmd-empty-state {
+  padding: 9px 10px !important;
+  border: 1px dashed var(--border-color, #8884);
+  border-radius: 5px;
+}
+.knowledge-init-privacy {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0 0 22px;
+}
+.contextmd-history-dialog {
+  width: min(720px, 90vw);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.contextmd-history-dialog .modal-header > span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.contextmd-history-content {
+  padding: 18px 22px;
+  overflow-y: auto;
+  min-height: 0;
+}
+.contextmd-history-path {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.contextmd-history-list {
+  display: grid;
+  gap: 7px;
+}
+.contextmd-history-list article {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+}
+.contextmd-history-list article strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.contextmd-history-list article small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.contextmd-history-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.contextmd-history-preview {
+  margin-top: 15px;
+}
+.contextmd-history-preview h3 {
+  font-size: 13px;
+}
+.contextmd-history-preview pre {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 30vh;
+  overflow: auto;
+  font-size: 12px;
+}
+
+.contextmd-current-label {
+  margin-inline-start: 8px;
+}
+.contextmd-selected-path {
+  overflow-wrap: anywhere;
+}
+.contextmd-pending {
+  font-size: 12px;
+  color: var(--ui-warning, #b7791f);
+}
+.contextmd-collapsible-card > summary {
+  font-size: 13px;
+  font-weight: 600;
+}
+.contextmd-diff {
+  border: 1px solid var(--ui-control-border);
+  border-radius: 7px;
+  overflow: hidden;
+  font-size: 12px;
+}
+.contextmd-diff-summary {
+  display: flex;
+  gap: 14px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ui-control-border);
+  font-weight: 600;
+}
+.contextmd-diff-summary .diff-add {
+  color: var(--ui-success);
+}
+.contextmd-diff-summary .diff-remove {
+  color: var(--ui-danger);
+}
+.contextmd-diff-lines {
+  max-height: 34vh;
+  overflow: auto;
+}
+.contextmd-diff-line {
+  display: grid;
+  grid-template-columns: 3.2em 3.2em 1em minmax(0, 1fr);
+  column-gap: 6px;
+  padding: 3px 8px;
+  line-height: 1.45;
+}
+.contextmd-diff-line.diff-add {
+  background: color-mix(in srgb, var(--ui-success) 12%, var(--bg));
+}
+.contextmd-diff-line.diff-remove {
+  background: color-mix(in srgb, var(--ui-danger) 11%, var(--bg));
+}
+.contextmd-diff-line .diff-number {
+  text-align: right;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.contextmd-diff-line code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.contextmd-history-preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.contextmd-history-preview-heading button {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.contextmd-history-dialog.contextmd-history-expanded {
+  width: min(1250px, 96vw);
+  max-height: 94vh;
+}
+.contextmd-history-expanded .contextmd-history-list {
+  max-height: 22vh;
+  overflow-y: auto;
+}
+.contextmd-history-expanded .contextmd-diff-lines,
+.contextmd-history-expanded .contextmd-history-preview pre {
+  max-height: 53vh;
+}

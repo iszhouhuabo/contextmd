@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 743" width="1200" height="743" role="img" xml:lang="en" aria-labelledby="t d">
+<title id="t">AI coding, grounded in local Markdown</title><desc id="d">The ContextMD desktop and independent local STDIO MCP process both use the Rust knowledge core and access authorized Markdown, local registry, indexes and locks. Git history is optional and local.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#48827B"/></marker></defs>
+<rect x="0" y="0" width="1200" height="743" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="36" y="49" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="32" font-weight="750" fill="#213843" text-anchor="start">AI coding, grounded in local Markdown</text>
+<text x="36" y="82" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="500" fill="#576E76" text-anchor="start">ContextMD  ·  Human-editable knowledge, scoped AI access, reviewable changes</text>
+<rect x="31" y="113" width="1138" height="576" rx="22" fill="#F6FAF9" stroke="#D5E4E1" stroke-width="1.5"/>
+<text x="55" y="143" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="750" fill="#557977" text-anchor="start">LOCAL MACHINE</text>
+<rect x="55" y="157" width="471" height="111" rx="15" fill="#FFFFFF" stroke="#CCDEDA" stroke-width="1"/>
+<text x="79" y="192" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#203B45" text-anchor="start">1  Document &amp; authorize</text>
+<text x="79" y="225" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500" fill="#405C65" text-anchor="start">Developer · choose the project folder</text>
+<text x="79" y="248" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="500" fill="#647B80" text-anchor="start">Enable AI access only when needed</text>
+<rect x="674" y="157" width="471" height="111" rx="15" fill="#FFFFFF" stroke="#CCDEDA" stroke-width="1"/>
+<text x="698" y="192" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#203B45" text-anchor="start">2  Connect the coding client</text>
+<text x="698" y="225" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500" fill="#405C65" text-anchor="start">OpenCode / Claude Code / Codex</text>
+<text x="698" y="248" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="500" fill="#647B80" text-anchor="start">Copy the generated local MCP config</text>
+<path d="M290 269 L290 307" fill="none" stroke="#48827B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M909 269 L909 307" fill="none" stroke="#48827B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+<text x="923" y="294" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="650" fill="#477B74" text-anchor="start">STDIO</text>
+<rect x="55" y="312" width="471" height="131" rx="15" fill="#EAF4F1" stroke="#89B4A9" stroke-width="1"/>
+<text x="79" y="348" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="720" fill="#243D46" text-anchor="start">ContextMD desktop</text>
+<text x="79" y="380" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="500" fill="#456562" text-anchor="start">Markdown editor · authorize · review</text>
+<rect x="79" y="394" width="231" height="35" rx="7" fill="#2E5B5A" stroke="none" stroke-width="1"/>
+<text x="95" y="417" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="650" fill="#FFFFFF" text-anchor="start">Rust knowledge core</text>
+<rect x="674" y="312" width="471" height="131" rx="15" fill="#EAF4F1" stroke="#89B4A9" stroke-width="1"/>
+<text x="698" y="348" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="720" fill="#243D46" text-anchor="start">contextmd-mcp</text>
+<text x="698" y="380" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="500" fill="#456562" text-anchor="start">Independent local STDIO process</text>
+<rect x="698" y="394" width="231" height="35" rx="7" fill="#2E5B5A" stroke="none" stroke-width="1"/>
+<text x="714" y="417" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="650" fill="#FFFFFF" text-anchor="start">Rust knowledge core</text>
+<path d="M290 445 L290 485 L516 485" fill="none" stroke="#48827B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M909 445 L909 485 L684 485" fill="none" stroke="#48827B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M600 486 L600 508" fill="none" stroke="#48827B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M515 485 L685 485" fill="none" stroke="#48827B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="600" y="477" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="650" fill="#477B74" text-anchor="middle">Local access to the same files and state</text>
+<rect x="55" y="515" width="1090" height="147" rx="15" fill="#FFFFFF" stroke="#CCDEDA" stroke-width="1"/>
+<text x="76" y="547" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="720" fill="#203B45" text-anchor="start">3  Retrieve and update with a revision check</text>
+<rect x="76" y="561" width="335" height="80" rx="10" fill="#F2F7F6" stroke="none" stroke-width="1"/>
+<text x="92" y="584" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700" fill="#285451" text-anchor="start">Markdown files</text>
+<text x="92" y="607" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="500" fill="#3C545A" text-anchor="start">Source of truth</text>
+<text x="92" y="628" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="500" fill="#526C73" text-anchor="start">Requirements · designs · change notes</text>
+<rect x="432" y="561" width="336" height="80" rx="10" fill="#F2F7F6" stroke="none" stroke-width="1"/>
+<text x="448" y="584" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700" fill="#285451" text-anchor="start">Registry / index / locks</text>
+<text x="448" y="607" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="500" fill="#3C545A" text-anchor="start">Scope enforcement · local search</text>
+<text x="448" y="628" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="500" fill="#526C73" text-anchor="start">Reject stale changes; reread on conflict</text>
+<rect x="788" y="561" width="335" height="80" rx="10" fill="#F2F7F6" stroke="none" stroke-width="1"/>
+<text x="804" y="584" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700" fill="#285451" text-anchor="start">4  Review changes</text>
+<text x="804" y="607" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="500" fill="#3C545A" text-anchor="start">Optional local Git history</text>
+<text x="804" y="628" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="500" fill="#526C73" text-anchor="start">Diff · snapshots · safe restore</text>
+<text x="36" y="722" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="500" fill="#536971" text-anchor="start">The AI client may use an external model provider. ContextMD itself does not upload documents or run a cloud service.</text>
+</svg>

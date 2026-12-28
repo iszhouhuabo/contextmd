@@ -1,0 +1,858 @@
+/* ---------- 侧边栏容器（相对定位，用于叠放拖拽条） ---------- */
+.sidebar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.is-macos .sidebar-wrap {
+  border-right: 1px solid var(--workspace-divider);
+}
+
+body.is-macos .sidebar-wrap > .sidebar {
+  border-right: 0;
+}
+
+/* ---------- 侧边栏 ---------- */
+.sidebar {
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+  border-right: 1px solid var(--workspace-divider);
+  display: flex;
+  flex-direction: column;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- 面板分隔拖拽条 ---------- */
+.resize-handle {
+  width: 4px;
+  flex-shrink: 0;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.15s;
+  position: relative;
+  z-index: 1;
+}
+
+/* 侧边栏宽度调整手柄：叠放在侧边栏右边框上，消除侧边栏与主区域之间的空隙 */
+.sidebar-wrap > .resize-handle,
+.results-wrap > .resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  z-index: 10;
+}
+
+/* ---------- 中间“结果列”：全文搜索 / 某标签下的文档，可拖宽 ---------- */
+.results-wrap {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--workspace-divider);
+}
+
+.results-pane-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.results-pane-content > * {
+  height: 100%;
+}
+
+.mac-window-bar {
+  flex: 0 0 var(--mac-chrome-row-h);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 8px 0 78px;
+  background: var(--workspace-surface);
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mac-window-bar .icon-btn {
+  flex: 0 0 auto;
+  color: var(--text-2);
+  transform: translateY(1px);
+}
+
+.mac-window-bar .icon-btn:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.resize-handle:hover,
+.resize-handle:active,
+.resize-handle:focus-visible {
+  background: var(--accent);
+  opacity: 0.45;
+  outline: none;
+}
+
+/* 搜索 / 标签模式回到文件树的入口。头部那颗点亮的图标和 Esc 也能退出，但那两条
+   都得先知道才用得上，所以在面板顶部留一个看得见的。 */
+.sidebar-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  flex: 0 0 auto;
+  margin: 0 10px 8px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sidebar-back:hover {
+  background: var(--bg-hover);
+}
+
+/* 三种模式（文件 / 搜索 / 标签）的主体共用这一层：撑满共享头部之下的剩余高度。 */
+.sidebar-panel {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 4px 14px;
+  gap: 6px;
+}
+
+/* The editor toolbar was lifted to tighten the chrome gap; keep the sidebar
+   title/actions row on the same visual baseline. Negative margin rather than
+   `transform: translateY(-8px)`: a transform leaves the layout box behind, so
+   everything below the header (favorites, the tree) kept an 8px band of air
+   that made the first section look detached from the folder name. */
+body.is-macos .sidebar-header {
+  margin-top: -8px;
+}
+
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-actions {
+  display: flex;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.sidebar-sort-control {
+  position: relative;
+}
+
+.sidebar-sort-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  min-width: 148px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+
+.sidebar-sort-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-sort-option:hover,
+.sidebar-sort-option.active {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.sidebar-sort-option svg {
+  flex-shrink: 0;
+  color: var(--accent-text);
+}
+
+/* 收藏区：限高并自己滚动。以前是 flex:0 0 auto 且不滚，收藏一多就把文件树
+   一路往下顶，窗口不高时文件树只剩几行、而收藏本身也翻不动。 */
+.sidebar-section {
+  flex: 0 1 auto;
+  max-height: 40%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--workspace-divider);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px 3px;
+}
+
+.favorite-section-toggle {
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.favorite-section-toggle:hover {
+  color: var(--text-2);
+  background: var(--bg-hover);
+}
+
+.fav-count {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0;
+}
+
+/* 文件夹 / 文件两组的小标题：点文件夹收藏会换掉整个工作区，和"打开一篇文档"
+   不是一回事，只靠图标区分不够。两组同时存在时才有区分意义，只有一组时不渲染。 */
+.fav-group-label {
+  padding: 4px 8px 1px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.fav-row {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-2);
+}
+
+.fav-open {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fav-open svg {
+  flex-shrink: 0;
+}
+
+.fav-row:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+/* 与 .tree-row.active 保持一致：同一栏里两个列表的"当前项"不该长得不一样。 */
+.fav-row.active {
+  background: var(--bg-active);
+  color: var(--accent-text);
+}
+
+.fav-open svg {
+  color: var(--text-muted);
+}
+
+.fav-row.active .fav-open svg {
+  color: var(--accent-text);
+}
+
+/* 拖拽调顺序时，落点那一行的提示线 */
+.fav-row.drop-target {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+body.fav-dragging {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.fav-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 取消收藏：平时不占视觉重量，指针在这一行上或键盘聚焦时才显出来。 */
+.fav-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 4px;
+  padding: 3px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fav-row:hover .fav-remove,
+.fav-remove:focus-visible {
+  opacity: 1;
+}
+
+.fav-remove:hover {
+  background: var(--bg-active, var(--bg-hover));
+  color: var(--danger, #c43d3d);
+}
+
+.sidebar-body {
+  flex: 1 1 0;
+  height: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  scrollbar-color: transparent transparent;
+}
+
+.tree-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 2px 8px;
+  padding: 7px 8px;
+  border: 1px solid color-mix(in srgb, var(--danger, #c43d3d) 35%, transparent);
+  border-radius: 6px;
+  color: var(--danger, #c43d3d);
+  font-size: 12px;
+}
+
+.tree-error-banner button,
+.tree-error-row {
+  border: 0;
+  background: transparent;
+  color: var(--accent-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tree-error-row {
+  display: block;
+  width: 100%;
+  min-height: 26px;
+  padding-right: 8px;
+  text-align: left;
+}
+
+/* 文件树的横、纵滚动条仅在鼠标或键盘焦点位于树内时显示。 */
+.sidebar-body::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.sidebar-body:hover,
+.sidebar-body:focus-within {
+  scrollbar-color: color-mix(in srgb, var(--text-muted) 55%, transparent) transparent;
+}
+
+.sidebar-body:hover::-webkit-scrollbar-thumb,
+.sidebar-body:focus-within::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+}
+
+.sidebar-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.sidebar-empty p {
+  margin: 0 0 12px;
+}
+
+/* ---------- 文件树 ---------- */
+.file-tree {
+  width: max-content;
+  min-width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding-right: 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: nowrap;
+  width: max-content;
+  min-width: 100%;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tree-row:active {
+  cursor: grabbing;
+}
+
+.tree-row.tree-error-row,
+.tree-row.tree-error-row:active {
+  cursor: pointer;
+}
+
+.tree-row:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.tree-row.active {
+  background: var(--bg-active);
+  color: var(--accent-text);
+}
+
+.tree-row:focus-visible {
+  position: relative;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.tree-caret {
+  width: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.tree-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.tree-row.active .tree-icon {
+  color: var(--accent-text);
+}
+
+.tree-row.file.unsupported {
+  cursor: default;
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+.tree-row.file.unsupported:active {
+  cursor: default;
+}
+
+.tree-name {
+  overflow: visible;
+}
+
+.tree-row.drag-over {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  outline-offset: -1px;
+  color: var(--text);
+  animation: tree-drop-target-pulse 850ms ease-in-out infinite;
+}
+
+.tree-row.dragging {
+  position: relative;
+  z-index: 1;
+  opacity: 0.62;
+  background: var(--bg-hover);
+  transform-origin: left center;
+  animation: tree-row-lift 850ms ease-in-out infinite;
+}
+
+@keyframes tree-row-lift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.985);
+    box-shadow: 0 2px 7px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  50% {
+    transform: translate3d(3px, -1px, 0) scale(1);
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+}
+
+@keyframes tree-drop-target-pulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 48%, transparent);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 78%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-row.dragging,
+  .tree-row.drag-over {
+    animation: none;
+  }
+}
+
+/* Dropping into empty tree space moves the item out to the workspace root. */
+.sidebar-body.drag-over {
+  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: -2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.tree-pointer-dragging,
+.tree-pointer-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+/* ---------- 全文搜索面板 ---------- */
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 10px 8px;
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.search-input-wrap:focus-within {
+  border-color: var(--accent);
+}
+
+.search-field {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* 结果行现在可以用方向键聚焦，焦点会离开输入框再回来，需要看得见。
+   描边加在外层容器上，免得输入框内缩一圈把布局挤动。 */
+.search-input-wrap:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  background: var(--bg-hover);
+  color: var(--text-2);
+}
+
+/* 空查询时列出本次会话搜过的关键词，省得重打一遍。 */
+.search-recent {
+  padding: 6px 4px 2px;
+}
+
+.search-recent-label {
+  padding: 0 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.search-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-recent-item:hover {
+  background: var(--bg-hover);
+}
+
+.search-recent-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-scope-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 10px 8px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.search-scope {
+  min-width: 0;
+  flex: 1;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+
+.search-meta {
+  padding: 0 12px 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.search-file {
+  margin-bottom: 6px;
+}
+
+/* 文件名那一行：整行吸顶（sticky 挪到了外层，因为行内现在还有一个「定位」按钮）。 */
+.search-file-row {
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--bg-sidebar);
+}
+
+.search-file-head {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-file-row:hover {
+  background: var(--bg-hover);
+}
+
+/* 定位按钮平时不占视觉重量，指针移到这一行（或键盘聚焦）才显出来。 */
+.search-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 6px;
+  padding: 3px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.search-file-row:hover .search-reveal-btn,
+.search-reveal-btn:focus-visible {
+  opacity: 1;
+}
+
+.search-reveal-btn:hover {
+  background: var(--bg-hover);
+  color: var(--accent-text);
+}
+
+.search-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.search-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-hover);
+  border-radius: 10px;
+  padding: 0 6px;
+}
+
+.search-match {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  padding: 4px 12px 4px 28px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-match:hover {
+  background: var(--bg-hover);
+}
+
+.search-match:focus-visible,
+.search-file-head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--bg-hover);
+}
+
+.search-empty {
+  padding: 18px 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.search-truncated {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  opacity: 0.85;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.search-hl {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--text);
+  border-radius: 2px;
+}
+
+.search-advanced {
+  margin: 0 10px 8px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.search-advanced summary {
+  cursor: pointer;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 1px;
+}
+.search-advanced[open] {
+  display: grid;
+  gap: 7px;
+}
+.search-advanced .search-scope-wrap {
+  margin: 0;
+}
+.search-advanced > label {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.search-advanced > label.search-phrase {
+  display: flex;
+}
+.search-result-directory {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  padding: 0 12px 4px 29px;
+  overflow-wrap: anywhere;
+}

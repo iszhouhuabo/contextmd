@@ -1,0 +1,625 @@
+name,version,license,license_file,source,actual notice files,target_linux_x86_64,target_windows_x64_msvc,target_macos_arm64,collection_status
+adler2,2.0.1,0BSD OR MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-0BSD; LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+aho-corasick,1.1.4,Unlicense OR MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYING; LICENSE-MIT; UNLICENSE,True,True,True,crate package root
+alloc-no-stdlib,2.0.4,BSD-3-Clause,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+alloc-stdlib,0.2.4,BSD-3-Clause,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE; provenance.json,True,True,True,exact-version fallback notice
+allocator-api2,0.2.22,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+android_system_properties,0.1.5,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+anyhow,1.0.103,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+arboard,3.6.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE.txt; LICENSE-MIT.txt,True,True,True,crate package root
+arc-swap,1.9.5,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+arrayref,0.3.9,BSD-2-Clause,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+arrayvec,0.7.7,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+async-broadcast,0.7.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+async-channel,2.5.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+async-executor,1.14.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+async-io,2.6.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+async-lock,3.4.2,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+async-process,2.5.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+async-recursion,1.1.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+async-signal,0.2.14,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+async-task,4.7.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+async-trait,0.1.89,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+atk,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+atk-sys,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+atomic-waker,1.1.2,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE-THIRD-PARTY,True,True,True,crate package root
+autocfg,1.5.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+base64,0.21.7,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+base64,0.22.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+bincode,1.3.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.md,True,True,True,crate package root
+bit-set,0.8.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+bit-vec,0.8.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+bitflags,1.3.2,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+bitflags,2.13.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+bitpacking,0.9.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+blake3,1.8.5,CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception,,registry+https://github.com/rust-lang/crates.io-index,LICENSE_A2; LICENSE_A2LLVM; LICENSE_CC0,True,True,True,crate package root
+block-buffer,0.10.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+block2,0.6.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+blocking,1.6.2,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+bon,3.11.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+bon-macros,3.11.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+brotli,8.0.4,BSD-3-Clause AND MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.BSD-3-Clause; LICENSE.MIT,True,True,True,crate package root
+brotli-decompressor,5.0.3,BSD-3-Clause/MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+bs58,0.5.1,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+bumpalo,3.20.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+bytemuck,1.25.0,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE-ZLIB,True,True,True,crate package root
+byteorder,1.5.0,Unlicense OR MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYING; LICENSE-MIT; UNLICENSE,True,True,True,crate package root
+byteorder-lite,0.1.0,Unlicense OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT; UNLICENSE,True,True,True,crate package root
+bytes,1.12.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+cairo-rs,0.18.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+cairo-sys-rs,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+camino,1.2.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+cargo-platform,0.1.9,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+cargo_metadata,0.19.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,True,True,crate package root
+cargo_toml,0.22.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+cc,1.2.65,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+census,0.4.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+cesu8,1.1.0,Apache-2.0/MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT-RUST.txt,False,False,False,crate package root
+cfb,0.7.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+cfg-expr,0.15.8,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+cfg-if,1.0.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+cfg_aliases,0.2.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE; NOTICES.md,False,False,True,crate package root
+chrono,0.4.45,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,True,True,crate package root
+clipboard-win,5.4.1,BSL-1.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE; provenance.json,False,True,False,exact-version fallback notice
+combine,4.6.7,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,False,crate package root
+concurrent-queue,2.5.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+const-random,0.1.18,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+const-random-macro,0.1.16,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+constant_time_eq,0.4.2,CC0-1.0 OR MIT-0 OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-CC0; LICENSE-MIT0,True,True,True,crate package root
+cookie,0.18.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+core-foundation,0.10.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+core-foundation-sys,0.8.7,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+core-graphics,0.25.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+core-graphics-types,0.2.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+cpufeatures,0.2.17,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+cpufeatures,0.3.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,False,crate package root
+crc32fast,1.5.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+crossbeam-channel,0.5.15,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE-THIRD-PARTY,True,True,True,crate package root
+crossbeam-deque,0.8.8,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+crossbeam-epoch,0.9.21,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+crossbeam-utils,0.8.21,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+crunchy,0.2.4,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+crypto-common,0.1.7,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+cssparser,0.36.0,MPL-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+cssparser-macros,0.6.1,MPL-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+ctor,0.8.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+ctor-proc-macro,0.0.7,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+darling,0.23.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+darling,0.24.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+darling_core,0.23.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+darling_core,0.24.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+darling_macro,0.23.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+darling_macro,0.24.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+datasketches,0.2.0,Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; datasketches-LICENSE; datasketches-NOTICE,True,True,True,exact-version fallback notice
+dbus,0.9.11,Apache-2.0/MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+deranged,0.5.8,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-Apache; LICENSE-MIT,True,True,True,crate package root
+derive_more,2.1.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+derive_more-impl,2.1.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+digest,0.10.7,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+dirs,6.0.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+dirs-sys,0.5.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+dispatch2,0.3.1,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+displaydoc,0.2.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+dlopen2,0.8.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE; provenance.json,True,False,False,exact upstream VCS commit
+dlopen2_derive,0.4.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE; provenance.json,True,False,False,exact upstream VCS commit
+dlv-list,0.5.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+dom_query,0.27.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+downcast-rs,1.2.1,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+downcast-rs,2.0.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+dpi,0.1.2,Apache-2.0 AND MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE; LICENSE-LIBM-MIT,True,True,True,crate package root
+dtoa,1.0.11,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+dtoa-short,0.3.5,MPL-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+dtor,0.3.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+dtor-proc-macro,0.0.6,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+dunce,1.0.5,CC0-1.0 OR MIT-0 OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+dyn-clone,1.0.20,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+either,1.19.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+embed-resource,3.0.9,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+embed_plist,1.2.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+endi,1.1.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,False,False,crate package root
+enumflags2,0.7.12,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+enumflags2_derive,0.7.12,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+equivalent,1.0.2,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+erased-serde,0.4.10,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+errno,0.3.14,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,True,crate package root
+error-code,3.3.2,BSL-1.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,True,False,crate package root
+event-listener,5.4.2,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+event-listener-strategy,0.5.4,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+fastdivide,0.4.2,zlib-acknowledgement OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,True,True,crate package root
+fastrand,2.4.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+fax,0.2.7,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+fdeflate,0.3.7,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+field-offset,0.3.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+file-id,0.2.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+find-msvc-tools,0.1.9,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+fixedbitset,0.5.7,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+flate2,1.1.9,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+fnv,1.0.7,Apache-2.0 / MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+foldhash,0.1.5,Zlib,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+foldhash,0.2.0,Zlib,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+foreign-types,0.5.0,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+foreign-types-macros,0.2.3,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+foreign-types-shared,0.3.1,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+form_urlencoded,1.2.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+fs4,0.13.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+fsevent-sys,4.1.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,True,crate package root
+futures-channel,0.3.32,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+futures-core,0.3.32,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+futures-executor,0.3.32,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+futures-io,0.3.32,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+futures-lite,2.6.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE-THIRD-PARTY,True,False,False,crate package root
+futures-macro,0.3.32,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+futures-sink,0.3.32,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+futures-task,0.3.32,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+futures-util,0.3.32,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+gdk,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+gdk-pixbuf,0.18.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+gdk-pixbuf-sys,0.18.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+gdk-sys,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+gdkwayland-sys,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+gdkx11,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+gdkx11-sys,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+generic-array,0.14.7,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+gethostname,1.1.0,Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+getrandom,0.2.17,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+getrandom,0.3.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+getrandom,0.4.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+gio,0.18.4,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+gio-sys,0.18.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+glib,0.18.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+glib-macros,0.18.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+glib-sys,0.18.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+glob,0.3.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+gobject-sys,0.18.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+gtk,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+gtk-sys,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+gtk3-macros,0.18.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+half,2.7.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+hashbrown,0.12.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+hashbrown,0.14.5,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+hashbrown,0.15.5,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+hashbrown,0.16.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+hashbrown,0.17.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+heck,0.4.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+heck,0.5.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+hermit-abi,0.5.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+hex,0.4.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+html5ever,0.38.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+htmlescape,0.3.1,Apache-2.0 / MIT / MPL-2.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE-APACHE-2.0.txt; NOTICE-ContextMD.txt; crate-Cargo.toml; crate-README.md,True,True,True,exact-version fallback notice
+http,1.4.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+http-body,1.0.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+http-body-util,0.1.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+http-range,0.1.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+httparse,1.10.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+hyper,1.10.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+hyper-rustls,0.27.9,Apache-2.0 OR ISC OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-ISC; LICENSE-MIT,True,True,True,crate package root
+hyper-util,0.1.20,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+iana-time-zone,0.1.65,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,True,crate package root
+iana-time-zone-haiku,0.1.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+ico,0.5.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+icu_collections,2.2.0,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+icu_locale_core,2.2.0,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+icu_normalizer,2.2.0,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+icu_normalizer_data,2.2.0,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+icu_properties,2.2.0,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+icu_properties_data,2.2.0,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+icu_provider,2.2.0,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+ident_case,1.0.1,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+idna,1.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+idna_adapter,1.2.2,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+image,0.25.10,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+indexmap,1.9.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+indexmap,2.14.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+infer,0.19.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+inotify,0.11.4,ISC,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+inotify-sys,0.1.8,ISC,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+inventory,0.3.27,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+ipnet,2.12.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+is-docker,0.2.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+is-wsl,0.4.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+itertools,0.14.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+itoa,1.0.18,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+javascriptcore-rs,1.1.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+javascriptcore-rs-sys,1.1.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+jni,0.21.1,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+jni,0.22.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+jni-macros,0.22.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+jni-sys,0.3.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+jni-sys,0.4.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+jni-sys-macros,0.4.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+js-sys,0.3.103,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+json-patch,3.0.1,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+jsonptr,0.6.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+keyboard-types,0.7.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+kqueue,1.2.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,False,crate package root
+kqueue-sys,1.1.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,False,crate package root
+levenshtein_automata,0.2.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+libappindicator,0.9.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+libappindicator-sys,0.9.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; provenance.json,True,False,False,exact upstream VCS commit
+libc,0.2.186,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+libdbus-sys,0.2.7,Apache-2.0/MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+libloading,0.7.4,ISC,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+libredox,0.1.17,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,False,crate package root
+linux-raw-sys,0.12.1,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE-APACHE; LICENSE-Apache-2.0_WITH_LLVM-exception; LICENSE-MIT,True,False,False,crate package root
+litemap,0.8.2,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+lock_api,0.4.14,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+log,0.4.33,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+lru,0.16.4,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+lz4_flex,0.13.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+markup5ever,0.38.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+measure_time,0.9.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+memchr,2.8.2,Unlicense OR MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYING; LICENSE-MIT; UNLICENSE,True,True,True,crate package root
+memmap2,0.9.12,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+memoffset,0.9.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+mime,0.3.17,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+mime_guess,2.0.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+minimal-lexical,0.2.1,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE.md,True,True,True,crate package root
+miniz_oxide,0.8.9,MIT OR Zlib OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE; LICENSE-APACHE.md; LICENSE-MIT.md; LICENSE-ZLIB.md,True,True,True,crate package root
+mio,1.2.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+moxcms,0.8.1,BSD-3-Clause OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE.md; LICENSE.md,True,True,True,crate package root
+muda,0.19.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE.spdx,True,True,True,crate package root
+murmurhash32,0.3.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+ndk,0.9.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+ndk-sys,0.6.0+11769913,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+new_debug_unreachable,1.0.6,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,True,True,crate package root
+nix,0.31.4,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,True,crate package root
+nom,7.1.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+nom,8.0.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+notify,8.2.0,CC0-1.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-CC0,True,True,True,crate package root
+notify-debouncer-full,0.6.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+notify-types,2.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+num-conv,0.2.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-Apache; LICENSE-MIT,True,True,True,crate package root
+num-traits,0.2.19,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+num_enum,0.7.6,BSD-3-Clause OR MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-BSD; LICENSE-MIT,False,False,False,crate package root
+num_enum_derive,0.7.6,BSD-3-Clause OR MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-BSD; LICENSE-MIT,False,False,False,crate package root
+objc2,0.6.4,MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+objc2-app-kit,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+objc2-cloud-kit,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+objc2-core-data,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+objc2-core-foundation,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+objc2-core-graphics,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+objc2-core-image,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+objc2-core-location,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+objc2-core-text,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+objc2-encode,4.1.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+objc2-exception-helper,0.1.1,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+objc2-foundation,0.3.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+objc2-io-surface,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+objc2-quartz-core,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+objc2-ui-kit,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+objc2-user-notifications,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+objc2-web-kit,0.3.2,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,,False,False,True,text absent
+once_cell,1.21.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+oneshot,0.1.13,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+open,5.3.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.md,True,True,True,crate package root
+openssl-probe,0.2.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+option-ext,0.2.0,MPL-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,True,True,crate package root
+ordered-float,5.5.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,True,True,crate package root
+ordered-multimap,0.7.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+ordered-stream,0.2.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+os_pipe,1.2.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+ownedbytes,0.9.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE,True,True,True,exact-version fallback notice
+pango,0.18.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE,True,False,False,crate package root
+pango-sys,0.18.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+parking,2.2.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE-THIRD-PARTY,True,False,False,crate package root
+parking_lot,0.12.5,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+parking_lot_core,0.9.12,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+pathdiff,0.2.3,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+percent-encoding,2.3.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+petgraph,0.8.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+phf,0.13.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+phf_codegen,0.13.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+phf_generator,0.13.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+phf_macros,0.13.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+phf_shared,0.13.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+pin-project-lite,0.2.17,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+piper,0.2.5,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+pkg-config,0.3.33,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+plist,1.10.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENCE,True,True,True,crate package root
+png,0.17.16,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+png,0.18.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+polling,3.11.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+potential_utf,0.1.5,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+powerfmt,0.2.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-Apache; LICENSE-MIT,True,True,True,crate package root
+precomputed-hash,0.1.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+prettyplease,0.3.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+proc-macro-crate,1.3.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+proc-macro-crate,2.0.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+proc-macro-crate,3.5.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+proc-macro-error,1.0.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+proc-macro-error-attr,1.0.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+proc-macro2,1.0.106,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+pxfm,0.1.29,BSD-3-Clause OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE.md; LICENSE.md,True,True,True,crate package root
+quick-error,2.0.1,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+quick-xml,0.41.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT.md,True,True,True,crate package root
+quote,1.0.46,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+r-efi,5.3.0,MIT OR Apache-2.0 OR LGPL-2.1-or-later,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+r-efi,6.0.0,MIT OR Apache-2.0 OR LGPL-2.1-or-later,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+raw-window-handle,0.6.2,MIT OR Apache-2.0 OR Zlib,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE.md; LICENSE-MIT.md; LICENSE-ZLIB.md,True,True,True,crate package root
+rayon,1.12.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+rayon-core,1.13.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+redox_syscall,0.5.18,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,False,crate package root
+redox_users,0.5.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,False,crate package root
+ref-cast,1.0.25,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+ref-cast-impl,1.0.25,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+regex,1.12.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+regex-automata,0.4.14,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+regex-syntax,0.8.11,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+reqwest,0.13.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+rfd,0.16.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+ring,0.17.14,Apache-2.0 AND ISC,,registry+https://github.com/rust-lang/crates.io-index,LICENSE; LICENSE-BoringSSL; LICENSE-other-bits,True,True,True,crate package root
+rust-ini,0.21.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+rustc-hash,2.1.2,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+rustc_version,0.4.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+rustix,1.1.6,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE-APACHE; LICENSE-Apache-2.0_WITH_LLVM-exception; LICENSE-MIT,True,False,True,crate package root
+rustls,0.23.46,Apache-2.0 OR ISC OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-ISC; LICENSE-MIT,True,True,True,crate package root
+rustls-native-certs,0.8.4,Apache-2.0 OR ISC OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE; LICENSE-APACHE; LICENSE-ISC; LICENSE-MIT,True,False,False,crate package root
+rustls-pki-types,1.14.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+rustls-platform-verifier,0.7.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+rustls-platform-verifier-android,0.1.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+rustls-webpki,0.103.16,ISC,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+rustversion,1.0.22,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+same-file,1.0.6,Unlicense/MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYING; LICENSE-MIT; UNLICENSE,True,True,True,crate package root
+schannel,0.1.29,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.md,False,False,False,crate package root
+schemars,0.8.22,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+schemars,0.9.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+schemars,1.2.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+schemars_derive,0.8.22,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+scopeguard,1.2.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+security-framework,3.7.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+security-framework-sys,2.17.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+selectors,0.36.1,MPL-2.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; MPL-2.0.txt; NOTICE-ContextMD.txt; provenance.json,True,True,True,exact-version fallback notice
+semver,1.0.28,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde,1.0.228,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde-untagged,0.1.9,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde_core,1.0.228,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde_derive,1.0.228,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde_derive_internals,0.29.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde_json,1.0.157,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde_repr,0.1.20,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde_spanned,0.6.9,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+serde_spanned,1.1.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde_with,3.21.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serde_with_macros,3.21.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serialize-to-javascript,0.1.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+serialize-to-javascript-impl,0.1.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+servo_arc,0.4.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+sha2,0.10.9,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+shlex,2.0.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+signal-hook-registry,1.4.8,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+simd-adler32,0.3.9,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.md,True,True,True,crate package root
+simd_cesu8,1.1.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+simdutf8,0.1.5,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-Apache; LICENSE-MIT,False,False,False,crate package root
+siphasher,1.0.3,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,COPYING,True,True,True,crate package root
+sketches-ddsketch,0.4.2,Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+slab,0.4.12,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+smallvec,1.15.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+socket2,0.6.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+softbuffer,0.4.8,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,True,False,crate package root
+soup3,0.5.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+soup3-sys,0.5.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+stable_deref_trait,1.2.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+string_cache,0.9.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+string_cache_codegen,0.6.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+strsim,0.11.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+subtle,2.6.1,BSD-3-Clause,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+swift-rs,1.0.7,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,True,crate package root
+syn,1.0.109,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+syn,2.0.118,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+syn,3.0.10,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+sync_wrapper,1.0.2,Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+synstructure,0.13.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+system-deps,6.2.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+tantivy,0.26.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,AUTHORS; LICENSE,True,True,True,crate package root
+tantivy-bitpacker,0.10.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE,True,True,True,exact-version fallback notice
+tantivy-columnar,0.7.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE,True,True,True,exact-version fallback notice
+tantivy-common,0.11.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE,True,True,True,exact-version fallback notice
+tantivy-fst,0.5.0,Unlicense/MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYING; LICENSE-MIT; UNLICENSE,True,True,True,crate package root
+tantivy-query-grammar,0.26.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE,True,True,True,exact-version fallback notice
+tantivy-sstable,0.7.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE,True,True,True,exact-version fallback notice
+tantivy-stacker,0.7.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE,True,True,True,exact-version fallback notice
+tantivy-tokenizer-api,0.7.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE,True,True,True,exact-version fallback notice
+tao,0.35.3,Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE; LICENSE.spdx,True,True,True,crate package root
+tao-macros,0.1.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+target-lexicon,0.12.16,Apache-2.0 WITH LLVM-exception,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+tauri,2.11.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-build,2.6.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-codegen,2.6.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-macros,2.6.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-plugin,2.6.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE_APACHE-2.0; LICENSE_MIT; provenance.json,True,True,True,exact-version fallback notice
+tauri-plugin-clipboard-manager,2.3.2,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.spdx; LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-plugin-deep-link,2.4.9,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.spdx; LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-plugin-dialog,2.7.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.spdx; LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-plugin-fs,2.5.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.spdx; LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-plugin-opener,2.5.4,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.spdx; LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-plugin-persisted-scope,2.3.7,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.spdx; LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-plugin-process,2.3.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.spdx; LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-plugin-single-instance,2.4.2,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.spdx; LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-runtime,2.11.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-runtime-wry,2.11.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-utils,2.9.3,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE_APACHE-2.0; LICENSE_MIT,True,True,True,crate package root
+tauri-winres,0.3.6,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+tempfile,3.27.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+tendril,0.5.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+thiserror,1.0.69,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+thiserror,2.0.18,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+thiserror-impl,1.0.69,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+thiserror-impl,2.0.18,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+tiff,0.11.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+time,0.3.51,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-Apache; LICENSE-MIT,True,True,True,crate package root
+time-core,0.1.9,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-Apache; LICENSE-MIT,True,True,True,crate package root
+time-macros,0.2.30,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-Apache; LICENSE-MIT,True,True,True,crate package root
+tiny-keccak,2.0.2,CC0-1.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+tinystr,0.8.3,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+tinyvec,1.11.0,Zlib OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE.md; LICENSE-MIT.md; LICENSE-ZLIB.md,True,True,True,crate package root
+tinyvec_macros,0.1.1,MIT OR Apache-2.0 OR Zlib,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE.md; LICENSE-MIT.md; LICENSE-ZLIB.md,True,True,True,crate package root
+tokio,1.53.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+tokio-rustls,0.26.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+tokio-util,0.7.18,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+toml,0.8.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+toml,0.9.12+spec-1.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+toml,1.1.2+spec-1.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+toml_datetime,0.6.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+toml_datetime,0.7.5+spec-1.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+toml_datetime,1.1.1+spec-1.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+toml_edit,0.19.15,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+toml_edit,0.20.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+toml_edit,0.25.12+spec-1.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+toml_parser,1.1.2+spec-1.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+toml_writer,1.1.1+spec-1.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+tower,0.5.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+tower-http,0.6.11,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+tower-layer,0.3.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+tower-service,0.3.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+tracing,0.1.44,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+tracing-attributes,0.1.31,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+tracing-core,0.1.36,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+trash,5.2.6,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,True,True,crate package root
+tray-icon,0.24.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE.spdx,True,True,True,crate package root
+tree_magic_mini,3.2.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+try-lock,0.2.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+typed-path,0.12.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+typeid,1.0.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+typenum,1.20.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE; LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+typetag,0.2.23,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+typetag-impl,0.2.23,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+uds_windows,1.2.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,False,crate package root
+unic-char-property,0.9.0,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE-APACHE; LICENSE-MIT; provenance.json,True,True,True,exact-version fallback notice
+unic-char-range,0.9.0,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE-APACHE; LICENSE-MIT; provenance.json,True,True,True,exact-version fallback notice
+unic-common,0.9.0,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE-MIT; provenance.json,True,True,True,exact-version fallback notice
+unic-ucd-ident,0.9.0,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE-MIT; provenance.json,True,True,True,exact-version fallback notice
+unic-ucd-version,0.9.0,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE-MIT; provenance.json,True,True,True,exact-version fallback notice
+unicase,2.9.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+unicode-ident,1.0.24,(MIT OR Apache-2.0) AND Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE-UNICODE,True,True,True,crate package root
+unicode-segmentation,1.13.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+untrusted,0.9.0,ISC,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,True,True,crate package root
+url,2.5.9,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+urlencoding,2.1.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+urlpattern,0.3.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+utf-8,0.7.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+utf8-ranges,1.0.5,Unlicense/MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYING; LICENSE-MIT; UNLICENSE,True,True,True,crate package root
+utf8_iter,1.0.4,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYRIGHT; LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+uuid,1.23.4,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+version-compare,0.2.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+version_check,0.9.5,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+vswhom,0.1.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,True,False,crate package root
+vswhom-sys,0.1.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,True,False,crate package root
+walkdir,2.5.0,Unlicense/MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYING; LICENSE-MIT; UNLICENSE,True,True,True,crate package root
+want,0.3.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+wasi,0.11.1+wasi-snapshot-preview1,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-Apache-2.0_WITH_LLVM-exception; LICENSE-MIT,False,False,False,crate package root
+wasip2,1.0.4+wasi-0.2.12,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-Apache-2.0_WITH_LLVM-exception; LICENSE-MIT,False,False,False,crate package root
+wasm-bindgen,0.2.126,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+wasm-bindgen-futures,0.4.76,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+wasm-bindgen-macro,0.2.126,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+wasm-bindgen-macro-support,0.2.126,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+wasm-bindgen-shared,0.2.126,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+wasm-streams,0.5.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+wayland-backend,0.3.15,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,False,False,crate package root
+wayland-client,0.31.14,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,False,False,crate package root
+wayland-protocols,0.32.13,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,False,False,crate package root
+wayland-protocols-wlr,0.3.12,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,False,False,crate package root
+wayland-scanner,0.31.11,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,False,False,crate package root
+wayland-sys,0.31.11,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE.txt,True,False,False,crate package root
+web-sys,0.3.103,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,False,False,crate package root
+web_atoms,0.2.5,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+webkit2gtk,2.0.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+webkit2gtk-sys,2.0.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+webpki-root-certs,1.0.10,CDLA-Permissive-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,False,False,crate package root
+webview2-com,0.38.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE; provenance.json,False,True,False,exact-version fallback notice
+webview2-com-macros,0.8.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE; provenance.json,False,True,False,exact-version fallback notice
+webview2-com-sys,0.38.2,MIT,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE; provenance.json,False,True,False,exact-version fallback notice
+weezl,0.1.12,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+winapi,0.3.9,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,False,True,False,crate package root
+winapi-i686-pc-windows-gnu,0.4.0,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,,False,False,False,text absent
+winapi-util,0.1.11,Unlicense OR MIT,,registry+https://github.com/rust-lang/crates.io-index,COPYING; LICENSE-MIT; UNLICENSE,False,True,False,crate package root
+winapi-x86_64-pc-windows-gnu,0.4.0,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,fallback-provenance.json; LICENSE-APACHE; LICENSE-MIT; NOTICE-ContextMD.txt,False,False,False,exact-version fallback notice
+window-vibrancy,0.6.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE.spdx,False,True,True,crate package root
+windows,0.56.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows,0.61.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-collections,0.2.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-core,0.56.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-core,0.61.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-core,0.62.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows-future,0.2.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-implement,0.56.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-implement,0.60.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-interface,0.56.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-interface,0.59.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-link,0.1.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-link,0.2.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-numerics,0.2.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-registry,0.5.3,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-result,0.1.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-result,0.3.4,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-result,0.4.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows-strings,0.4.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-strings,0.5.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows-sys,0.45.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows-sys,0.52.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-sys,0.59.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-sys,0.60.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-sys,0.61.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-targets,0.42.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows-targets,0.52.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-targets,0.53.5,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-threading,0.1.0,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows-version,0.1.7,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows_aarch64_gnullvm,0.42.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_aarch64_gnullvm,0.52.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_aarch64_gnullvm,0.53.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_aarch64_msvc,0.42.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_aarch64_msvc,0.52.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_aarch64_msvc,0.53.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_i686_gnu,0.42.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_i686_gnu,0.52.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_i686_gnu,0.53.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_i686_gnullvm,0.52.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_i686_gnullvm,0.53.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_i686_msvc,0.42.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_i686_msvc,0.52.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_i686_msvc,0.53.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_x86_64_gnu,0.42.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_x86_64_gnu,0.52.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_x86_64_gnu,0.53.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_x86_64_gnullvm,0.42.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_x86_64_gnullvm,0.52.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_x86_64_gnullvm,0.53.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_x86_64_msvc,0.42.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,False,False,crate package root
+windows_x86_64_msvc,0.52.6,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+windows_x86_64_msvc,0.53.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,license-apache-2.0; license-mit,False,True,False,crate package root
+winnow,0.5.40,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,False,False,crate package root
+winnow,0.7.15,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,True,True,crate package root
+winnow,1.0.3,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,True,True,crate package root
+winreg,0.55.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,False,True,False,crate package root
+wit-bindgen,0.57.1,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-Apache-2.0_WITH_LLVM-exception; LICENSE-MIT,False,False,False,crate package root
+wl-clipboard-rs,0.9.3,MIT/Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+writeable,0.6.3,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+wry,0.55.1,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE.spdx,True,True,True,crate package root
+x11,2.21.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,False,False,crate package root
+x11-dl,2.21.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,False,False,crate package root
+x11rb,0.13.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+x11rb-protocol,0.13.2,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,False,crate package root
+xattr,1.6.1,MIT OR Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,False,True,crate package root
+yoke,0.8.3,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+yoke-derive,0.8.2,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+zbus,5.19.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+zbus_macros,5.19.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+zbus_names,4.3.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+zcheapstr,1.4.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+zerocopy,0.8.52,BSD-2-Clause OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-BSD; LICENSE-MIT,True,True,True,crate package root
+zerocopy-derive,0.8.52,BSD-2-Clause OR Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-BSD; LICENSE-MIT,True,True,True,crate package root
+zerofrom,0.1.8,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+zerofrom-derive,0.1.7,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+zeroize,1.9.0,Apache-2.0 OR MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT,True,True,True,crate package root
+zerotrie,0.2.4,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+zerovec,0.11.6,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+zerovec-derive,0.11.3,Unicode-3.0,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+zip,9.0.5,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+zlib-rs,0.6.10,Zlib,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,True,True,crate package root
+zmij,1.0.21,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-MIT,True,True,True,crate package root
+zopfli,0.8.3,Apache-2.0,,registry+https://github.com/rust-lang/crates.io-index,COPYING,True,True,True,crate package root
+zune-core,0.5.1,MIT OR Apache-2.0 OR Zlib,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE-ZLIB,True,True,True,crate package root
+zune-jpeg,0.5.15,MIT OR Apache-2.0 OR Zlib,,registry+https://github.com/rust-lang/crates.io-index,LICENSE-APACHE; LICENSE-MIT; LICENSE-ZLIB,True,True,True,crate package root
+zvariant,5.15.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+zvariant_derive,5.15.1,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root
+zvariant_utils,4.2.0,MIT,,registry+https://github.com/rust-lang/crates.io-index,LICENSE,True,False,False,crate package root

@@ -1,0 +1,637 @@
+/* ContextMD UI primitives. Existing editor theme variables are the source of
+ * truth, so controls and menus follow every installed theme. The higher
+ * contrast helper text is deliberately scoped to application controls. */
+:root {
+  --ui-control-height: 32px;
+  --ui-control-radius: 7px;
+  --ui-muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --ui-rule: color-mix(in srgb, var(--text) 10%, var(--bg));
+  --ui-control-border: color-mix(in srgb, var(--text) 20%, var(--bg));
+  --ui-on-accent: #fff;
+  --ui-success: #14683f;
+  --ui-warning: #946000;
+  --ui-danger: #b6373d;
+}
+[data-theme='dark'] {
+  --ui-on-accent: #17182c;
+  --ui-success: #83d9ad;
+  --ui-warning: #edbc65;
+  --ui-danger: #ff9a9e;
+}
+
+.app-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 116px;
+  max-width: min(240px, 100%);
+  min-height: var(--ui-control-height);
+  padding: 5px 9px 5px 12px;
+  flex: 0 1 auto;
+  border: 1px solid var(--ui-control-border);
+  background: var(--bg-elevated);
+  border-radius: var(--ui-control-radius);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.app-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-select-arrow {
+  color: var(--ui-muted);
+  flex: none;
+}
+.app-select:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+.app-select[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: var(--bg-active);
+}
+.app-select[aria-expanded='true'] .app-select-arrow {
+  transform: rotate(180deg);
+}
+.app-select:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+.app-select-menu.ctx-menu {
+  z-index: 400;
+  width: max-content;
+  min-width: 176px;
+  max-width: 400px;
+  max-height: 320px;
+  overflow: auto;
+  padding: 4px;
+  box-sizing: border-box;
+  border-color: var(--ui-control-border);
+  background: var(--bg-elevated);
+}
+.app-select-group {
+  color: var(--ui-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 9px 3px;
+}
+.app-select-option.ctx-item {
+  gap: 10px;
+  min-height: 32px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.app-select-option > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-select-check {
+  flex: none;
+  color: var(--accent-text);
+  visibility: hidden;
+}
+.app-select-option.is-selected {
+  color: var(--accent-text);
+  background: var(--bg-active);
+  font-weight: 600;
+}
+.app-select-option.is-selected .app-select-check {
+  visibility: visible;
+}
+.app-select-option.is-highlighted:not(.is-disabled) {
+  background: var(--bg-hover);
+}
+.app-select-option.is-selected.is-highlighted:not(.is-disabled) {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-elevated));
+}
+.app-select-option.is-keyboard:not(.is-disabled) {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.app-select-option.is-disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+/* Unified focus indication; the editor surface and Markdown task-list
+ * controls keep their own established rendering and behaviors. */
+.app-select:focus-visible,
+.settings-modal button:focus-visible,
+.settings-modal input:focus-visible,
+.settings-modal textarea:focus-visible,
+.settings-modal summary:focus-visible,
+.search-panel input:focus-visible,
+.search-panel summary:focus-visible,
+.modal .primary-btn:focus-visible,
+.modal .secondary-btn:focus-visible,
+.input-dialog-field:focus-visible,
+.prop-value-checkbox:focus-visible,
+.findbar .find-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.settings-modal input:not([type='checkbox']):not([type='range']):not([type='color']),
+.settings-modal textarea,
+.search-advanced input:not([type='checkbox']),
+.input-dialog-field {
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-control-radius);
+  color: var(--text);
+  background: var(--bg-elevated);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  min-height: var(--ui-control-height);
+}
+.settings-modal input::placeholder,
+.settings-modal textarea::placeholder,
+.search-advanced input::placeholder {
+  color: var(--ui-muted);
+  opacity: 0.8;
+}
+.settings-modal input:disabled,
+.settings-modal textarea:disabled {
+  opacity: 0.54;
+  cursor: not-allowed;
+}
+.settings-modal .settings-row input[type='text'] {
+  width: min(225px, 46%);
+  min-width: 120px;
+}
+.settings-modal .settings-row input[type='number'] {
+  min-width: 66px;
+  width: 84px;
+}
+.settings-modal .color-preset-value-input {
+  font-family: var(--font-mono);
+}
+.settings-modal .primary-btn,
+.settings-modal .secondary-btn,
+.modal .primary-btn,
+.modal .secondary-btn {
+  min-height: var(--ui-control-height);
+  border-radius: var(--ui-control-radius);
+  padding: 6px 12px;
+  font-weight: 500;
+  font-size: 12.5px;
+  box-sizing: border-box;
+}
+.primary-btn {
+  color: var(--ui-on-accent);
+}
+.secondary-btn {
+  border-color: var(--ui-control-border);
+}
+.settings-danger-btn {
+  color: var(--ui-danger);
+}
+.settings-danger-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ui-danger) 10%, var(--bg));
+  border-color: color-mix(in srgb, var(--ui-danger) 35%, var(--bg));
+}
+.settings-status-success {
+  color: var(--ui-success);
+  font-size: 12.5px;
+}
+.settings-error,
+.settings-inline-error {
+  color: var(--ui-danger);
+}
+
+/* Actual checkbox semantics for independent selections; binary settings
+ * retain the existing ToggleRow implementation, with a shared switch track. */
+.settings-modal input[type='checkbox']:not([role='switch']),
+.search-advanced input[type='checkbox'],
+.prop-value-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  border: 1px solid var(--ui-control-border);
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  vertical-align: middle;
+  position: relative;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.settings-modal input[type='checkbox']:not([role='switch']):checked,
+.search-advanced input[type='checkbox']:checked,
+.prop-value-checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.settings-modal input[type='checkbox']:not([role='switch']):checked::after,
+.search-advanced input[type='checkbox']:checked::after,
+.prop-value-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--ui-on-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.settings-toggle-row input[role='switch'] {
+  width: 36px;
+  height: 20px;
+  border-color: var(--ui-control-border);
+  background: color-mix(in srgb, var(--text) 18%, var(--bg));
+  margin: 0;
+}
+.settings-toggle-row input[role='switch']::after {
+  background: #fff;
+}
+.settings-toggle-row input[role='switch']:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.settings-toggle-row input[role='switch']:checked::after {
+  background: var(--ui-on-accent);
+}
+.settings-toggle-row.is-disabled {
+  opacity: 1;
+}
+.settings-toggle-row.is-disabled .settings-row-copy {
+  opacity: 0.55;
+}
+.settings-modal input[type='range'] {
+  accent-color: var(--accent);
+}
+
+/* Light, list-based settings layout, preserving the existing page navigation
+ * and primitives. Preview swatches and actual input fields keep boundaries. */
+.settings-content {
+  --text-muted: var(--ui-muted);
+  padding: 26px 32px 38px;
+}
+.settings-nav {
+  padding: 12px 10px;
+}
+.settings-nav button {
+  height: 36px;
+}
+.settings-page-title {
+  margin-bottom: 24px;
+}
+.settings-page-title h2,
+.settings-section-intro h2 {
+  font-size: 22px;
+  font-weight: 650;
+}
+.settings-page-title p {
+  color: var(--ui-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.settings-card {
+  margin: 0 0 23px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.settings-card + .settings-card {
+  padding-top: 4px;
+}
+.settings-card > h3 {
+  margin: 0;
+  padding: 0 0 9px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  border-bottom: 1px solid var(--ui-rule);
+}
+.settings-row {
+  min-height: 51px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ui-rule);
+  gap: 20px;
+  box-sizing: border-box;
+}
+.settings-row:last-child {
+  border-bottom: 0;
+}
+.settings-row-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 4px;
+}
+.settings-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.settings-row-copy small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ui-muted);
+  max-width: 390px;
+}
+.settings-row > .app-select {
+  width: auto;
+  min-width: 136px;
+  max-width: min(225px, 48%);
+}
+.settings-inline {
+  flex-shrink: 0;
+}
+.settings-inline .app-select {
+  min-width: 116px;
+  max-width: 192px;
+}
+.settings-range-control {
+  grid-template-columns: minmax(98px, 155px) 64px;
+  gap: 10px;
+}
+.settings-range-control input[type='range'] {
+  width: 100%;
+}
+.settings-range-control small {
+  width: 64px;
+}
+.settings-range-hint,
+.settings-hint,
+.appearance-group-description {
+  color: var(--ui-muted);
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 9px 0 12px;
+}
+.table-layout-setting,
+.appearance-subsection + .appearance-subsection {
+  border-color: var(--ui-rule);
+}
+.theme-current-panel,
+.theme-picker-panel,
+.color-preset-panel,
+.color-preset-editor,
+.shortcut-list,
+.about-resource-list,
+.settings-path-row,
+.release-row {
+  border-color: var(--ui-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.theme-current-panel,
+.theme-picker-panel,
+.color-preset-panel,
+.color-preset-editor,
+.settings-path-row {
+  border: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.theme-current-panel {
+  margin: 0;
+  border-bottom: 1px solid var(--ui-rule);
+}
+.shortcut-list,
+.about-resource-list {
+  border-inline: 0;
+}
+.shortcut-row {
+  padding: 0 4px;
+  min-height: 45px;
+  border-color: var(--ui-rule);
+}
+.shortcut-label {
+  font-size: 13px;
+}
+.shortcut-group > h3,
+.about-resources > h3 {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 650;
+}
+.about-resource-row {
+  border-color: var(--ui-rule);
+  padding: 0 5px;
+}
+.about-support-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ui-rule);
+  border-radius: 0;
+  padding: 12px 0;
+}
+.settings-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.settings-disclosure,
+.contextmd-advanced-settings {
+  padding: 8px 0;
+}
+.settings-modal details > summary,
+.search-advanced > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--ui-muted);
+  padding: 6px 1px;
+}
+.settings-modal details > summary::-webkit-details-marker,
+.search-advanced > summary::-webkit-details-marker {
+  display: none;
+}
+.settings-modal details > summary::before,
+.search-advanced > summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+  margin: 0 3px 2px 2px;
+  flex: none;
+}
+.settings-modal details[open] > summary::before,
+.search-advanced[open] > summary::before {
+  transform: rotate(45deg);
+}
+.contextmd-advanced-settings {
+  border-top: 1px solid var(--ui-rule);
+}
+.contextmd-advanced-settings > summary {
+  font-weight: 600;
+  color: var(--text) !important;
+}
+.contextmd-setting-current,
+.contextmd-grant-list > div {
+  background: transparent;
+  border-radius: 0;
+  padding: 10px 0;
+  font-size: 13px;
+}
+.contextmd-setting-current small,
+.contextmd-grant-list small {
+  color: var(--ui-muted);
+  opacity: 1;
+  font-size: 12px;
+}
+.contextmd-grant-list {
+  gap: 0;
+}
+.contextmd-active-badge {
+  color: var(--ui-success);
+  background: color-mix(in srgb, var(--ui-success) 9%, var(--bg));
+}
+.contextmd-neutral-badge {
+  color: var(--ui-muted);
+  background: var(--bg-hover);
+}
+.contextmd-space-link {
+  color: var(--accent-text);
+}
+.knowledge-init-icon {
+  color: var(--accent-text);
+  background: var(--bg-active);
+}
+.knowledge-init-heading p,
+.knowledge-init-privacy {
+  color: var(--ui-muted);
+  opacity: 1;
+}
+.contextmd-config-preview {
+  border: 1px solid var(--ui-rule);
+  background: var(--bg-sidebar);
+}
+.contextmd-empty-state {
+  border: 0;
+  padding: 8px 0 !important;
+  color: var(--ui-muted);
+}
+.pandoc-status-badge.available {
+  color: var(--ui-success);
+  background: color-mix(in srgb, var(--ui-success) 9%, var(--bg));
+}
+.pandoc-status-badge.missing {
+  color: var(--ui-warning);
+  background: color-mix(in srgb, var(--ui-warning) 9%, var(--bg));
+}
+.search-advanced .app-select {
+  font-size: 11.5px;
+  width: 100%;
+  min-width: 0;
+  min-height: 29px;
+}
+.search-advanced input:not([type='checkbox']) {
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+}
+.search-advanced {
+  color: var(--ui-muted);
+}
+.search-advanced .search-scope-wrap {
+  gap: 6px;
+}
+.search-advanced summary .lucide-sliders-horizontal {
+  display: none;
+}
+@media (max-width: 780px) {
+  .settings-content {
+    padding: 20px 16px;
+  }
+  .settings-row {
+    gap: 10px;
+  }
+  .settings-row > .app-select {
+    max-width: 50%;
+    min-width: 100px;
+  }
+  .settings-range-control {
+    grid-template-columns: minmax(70px, 100px) 55px;
+  }
+  .settings-range-control small {
+    width: 55px;
+  }
+}
+
+/* Keep the native range's value, keyboard and accessibility semantics while
+ * using the same compact track and accent thumb in the desktop WebView. */
+.settings-modal input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.settings-modal input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 22%, var(--bg));
+}
+.settings-modal input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--text) 20%, transparent);
+}
+.settings-modal input[type='range']::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 22%, var(--bg));
+}
+.settings-modal input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+}
+.settings-modal input[type='checkbox']:not([role='switch']):hover:not(:disabled),
+.search-advanced input[type='checkbox']:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+/* On the narrow file sidebar, keep the three filter rows aligned. The select
+ * grows only in the remaining space rather than forcing its label to wrap. */
+.search-advanced .search-scope-wrap {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+}
+.search-advanced .search-scope-wrap label {
+  white-space: nowrap;
+  color: var(--ui-muted);
+}
+.search-advanced .search-scope-wrap .app-select {
+  width: 100%;
+  min-width: 0;
+}
+.search-advanced > label {
+  margin-top: 6px;
+}

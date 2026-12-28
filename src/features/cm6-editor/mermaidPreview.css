@@ -1,0 +1,104 @@
+.xmd-cm-mermaid-block {
+  box-sizing: border-box;
+  padding: 0.55em 0;
+  width: 100%;
+}
+
+.xmd-cm-mermaid-preview {
+  align-items: center;
+  background: var(--xmd-mermaid-bg);
+  border: 1px solid var(--xmd-mermaid-border);
+  border-radius: var(--xmd-mermaid-radius, 8px);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  overflow: auto;
+  padding: 18px;
+  width: 100%;
+  position: relative;
+}
+
+.xmd-cm-mermaid-actions {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+
+.xmd-cm-mermaid-actions .xmd-cm-preview-copy {
+  /* Reset the image-preview overlay positioning so it sits in the actions flex row
+     instead of stacking on top of the source-toggle button. */
+  position: static;
+  opacity: 1;
+}
+
+.xmd-cm-mermaid-actions .xmd-cm-preview-copy:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* Icon-only square buttons: no border/background by default, a subtle hover fill —
+   matches the code-block copy button instead of looking like bordered pill chips. */
+.xmd-cm-mermaid-actions .xmd-cm-preview-copy,
+.xmd-cm-mermaid-source-toggle,
+.xmd-cm-mermaid-preview-toggle {
+  align-items: center;
+  appearance: none;
+  background: var(--xmd-render-control-bg, transparent);
+  border: 0;
+  border-radius: 5px;
+  color: var(--xmd-render-control-text, var(--text-muted));
+  cursor: pointer;
+  display: inline-flex;
+  height: 24px;
+  justify-content: center;
+  padding: 0;
+  width: 24px;
+}
+
+.xmd-cm-mermaid-actions .xmd-cm-preview-copy:hover,
+.xmd-cm-mermaid-source-toggle:hover,
+.xmd-cm-mermaid-preview-toggle:hover {
+  background: var(--xmd-render-control-hover-bg);
+  color: var(--xmd-render-control-hover-text);
+}
+
+.xmd-cm-mermaid-actions .xmd-cm-preview-copy[data-copy-state='success'] {
+  color: var(--xmd-status-success);
+}
+
+.xmd-cm-mermaid-actions .xmd-cm-preview-copy[data-copy-state='error'] {
+  color: var(--xmd-status-danger);
+}
+
+.xmd-cm-mermaid-content svg {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.xmd-cm-mermaid-content {
+  cursor: zoom-in;
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+}
+
+.xmd-cm-mermaid-preview.is-loading {
+  color: var(--text-muted);
+  font-size: 24px;
+  min-height: 96px;
+}
+
+.xmd-cm-mermaid-preview.is-error {
+  align-items: flex-start;
+  color: var(--xmd-status-danger);
+  font-family: var(--crepe-font-code, ui-monospace, monospace);
+  font-size: 13px;
+  justify-content: flex-start;
+  white-space: pre-wrap;
+}

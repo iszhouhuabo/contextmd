@@ -1,0 +1,67 @@
+[package]
+name = "contextmd-desktop"
+version = "0.1.0-beta.1"
+description = "ContextMD — local-first Markdown knowledge spaces"
+authors = ["ContextMD Development", "guoxiangzi (upstream)"]
+license = "GPL-3.0-only"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "contextmd_desktop_lib"
+# ContextMD targets desktop only. The desktop binary consumes the Rust rlib;
+# avoid mobile-oriented DLL export limits on the Windows GNU linker.
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+contextmd-core = { path = "../crates/contextmd-core" }
+tauri = { version = "2", features = ["protocol-asset", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.157"
+tauri-plugin-dialog = "2"
+tauri-plugin-deep-link = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-fs = { version = "2", features = ["watch"] }
+tauri-plugin-persisted-scope = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+dirs = "6"
+mime_guess = "2"
+pathdiff = "0.2"
+percent-encoding = "2"
+tempfile = "3"
+trash = "5"
+url = "2.5.9"
+walkdir = "2"
+tauri-plugin-process = "2.3.1"
+blake3 = "1"
+reqwest = { version = "0.13.4", default-features = false, features = ["blocking", "rustls-no-provider"] }
+# docx 是 zip，用于导出后字体后处理（deflate 读写）
+zip = { version = "=9.0.5", default-features = false, features = ["deflate"] }
+# 定位 docx XML 里的标签边界/自闭合状态/直接子元素顺序；已经是 Cargo.lock 里的
+# 传递依赖（被别的包间接拉入），提升成直接依赖不引入新的供应链面。
+quick-xml = "0.41"
+png = "0.18.1"
+image = { version = "0.25.10", default-features = false, features = ["jpeg"] }
+
+[target.'cfg(unix)'.dependencies]
+xattr = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+# 为体积优化的发布 profile：显著缩小原生二进制，跨境上传更容易钻过 Gitee
+# 网关的请求时长上限。对功能无影响；代价是 CI 编译因 LTO 变慢几分钟。
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+panic = "abort"
+strip = true

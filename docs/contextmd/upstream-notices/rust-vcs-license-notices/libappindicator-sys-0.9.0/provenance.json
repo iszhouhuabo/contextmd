@@ -1,0 +1,16 @@
+{
+  "commit": "eafd1e3682a1247f595410266091e9684021cb6f",
+  "source": "Exact crate .cargo_vcs_info.json source commit; root license text",
+  "files": [
+    {
+      "name": "LICENSE-MIT",
+      "source": "https://raw.githubusercontent.com/tauri-apps/libappindicator-rs/eafd1e3682a1247f595410266091e9684021cb6f/LICENSE-MIT",
+      "sha256": "eb227437252b2a7a9c1fc342c93ade1f3d7ce38cc6dd754f613db07d53ceff0b"
+    },
+    {
+      "name": "LICENSE-APACHE",
+      "source": "https://raw.githubusercontent.com/tauri-apps/libappindicator-rs/eafd1e3682a1247f595410266091e9684021cb6f/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  ]
+}

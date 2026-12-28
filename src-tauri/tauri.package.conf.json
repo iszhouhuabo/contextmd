@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "externalBin": ["binaries/contextmd-mcp", "binaries/contextmd"],
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../PRIVACY.md": "PRIVACY.md",
+      "../docs/contextmd/desktop-windows-licenses.zip": "third-party-licenses-windows-preliminary.zip",
+      "../docs/contextmd/upstream-notices/npm-runtime-licenses.zip": "third-party-licenses-npm-runtime.zip",
+      "../docs/contextmd/upstream-notices/SilverBullet-MIT.md": "SilverBullet-MIT.md",
+      "../docs/contextmd/upstream-notices/KaTeX-Fonts-OFL-1.1.txt": "KaTeX-Fonts-OFL-1.1.txt",
+      "../docs/contextmd/upstream-notices/Tantivy-AUTHORS.txt": "Tantivy-AUTHORS.txt"
+    },
+    "createUpdaterArtifacts": false
+  }
+}

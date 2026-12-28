@@ -1,0 +1,364 @@
+/* Fenced code remains ordinary lines in the outer EditorView. These line
+   decorations create the card without introducing a nested selection model. */
+.xmd-cm-editor .cm-line.xmd-cm-code-fence-line {
+  height: 0;
+  line-height: 0;
+  /* Do not collapse an empty final code line. CM6's normal line box is the
+     caret target between the opening and closing hidden fences. */
+  overflow: visible;
+  padding: 0;
+  position: relative;
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line {
+  box-sizing: border-box;
+  color: var(--xmd-code-text, var(--code-block-text, var(--text)));
+  font-family: var(--xmd-font-code, var(--crepe-font-code, var(--font-mono)));
+  font-size: inherit;
+  line-height: inherit;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 16px;
+  /* The card itself always fills the editor. Non-wrapping overflow belongs to
+     the nested content spans and their shared bottom scrollbar. */
+  position: relative;
+  width: 100%;
+}
+
+.xmd-cm-editor .xmd-cm-code-line-content {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  vertical-align: top;
+  white-space: pre;
+  width: 100%;
+}
+
+.xmd-cm-editor .xmd-cm-code-line-content::-webkit-scrollbar {
+  display: none;
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line-wrap .xmd-cm-code-line-content {
+  overflow-x: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Keep the surface below CM6's selection layer (drawSelection renders
+   behind-layers at z-index -1-pos), while the separate ::after outline stays
+   above both CM6 and native selection painting. This preserves the card edge
+   without letting its translucent surface wash out a selection. */
+.xmd-cm-editor .cm-line.xmd-cm-code-line::before {
+  /* The appearance setting is a real surface opacity: the page/background
+     remains visible beneath the code card at lower values. */
+  background: color-mix(in srgb, var(--xmd-code-bg) var(--code-block-opacity, 30%), transparent);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -5;
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line::after {
+  border-left: 1px solid var(--xmd-code-border);
+  border-right: 1px solid var(--xmd-code-border);
+  box-sizing: border-box;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line-first {
+  padding-top: 10px;
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line-last {
+  padding-bottom: 10px;
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line-first::before,
+.xmd-cm-editor .cm-line.xmd-cm-code-line-first::after {
+  border-radius: var(--xmd-code-radius) var(--xmd-code-radius) 0 0;
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line-first::after {
+  border-top: 1px solid var(--xmd-code-border);
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line-last::before,
+.xmd-cm-editor .cm-line.xmd-cm-code-line-last::after {
+  border-radius: 0 0 var(--xmd-code-radius) var(--xmd-code-radius);
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line-last::after {
+  border-bottom: 1px solid var(--xmd-code-border);
+}
+
+.xmd-cm-editor .cm-line.xmd-cm-code-line-first.xmd-cm-code-line-last::before,
+.xmd-cm-editor .cm-line.xmd-cm-code-line-first.xmd-cm-code-line-last::after {
+  border-radius: var(--xmd-code-radius);
+}
+
+/* Both overlays (this scrollbar and .xmd-cm-code-preview-header below) are
+   absolutely positioned children of CM6's scroller (.cm-scroller), owned by
+   CodeBlockScrollPlugin — no longer widgets on the opening fence line. CM6
+   only renders lines inside the viewport ± margin, so anything anchored to
+   the fence vanished while editing the middle of a code block taller than
+   the screen. The plugin writes `top`/`left` (and the scrollbar's `width`)
+   inline on every measure pass, pinning each overlay to the visible part of
+   the active block (see pinnedOverlayTop in codeBlockPreview.ts). */
+.xmd-cm-code-scrollbar {
+  border-radius: 999px;
+  display: block;
+  /* Must match CODE_SCROLLBAR_HEIGHT in codeBlockPreview.ts. */
+  height: 5px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 120ms ease;
+  z-index: 2;
+}
+
+.xmd-cm-code-scrollbar.is-overflowing.is-active,
+.xmd-cm-code-scrollbar.is-overflowing:focus-visible,
+.xmd-cm-code-scrollbar.is-overflowing.is-dragging {
+  background: color-mix(in srgb, var(--text-muted) 12%, transparent);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.xmd-cm-code-scrollbar.is-overflowing::after {
+  background: color-mix(in srgb, var(--text-muted) 42%, transparent);
+  border-radius: 999px;
+  content: '';
+  height: 3px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 1px;
+  transition: background-color 120ms ease;
+  transform: translateX(var(--xmd-code-thumb-left, 0));
+  width: var(--xmd-code-thumb-width, 36px);
+}
+
+.xmd-cm-code-scrollbar.is-overflowing:hover,
+.xmd-cm-code-scrollbar.is-overflowing:focus-visible,
+.xmd-cm-code-scrollbar.is-overflowing.is-dragging {
+  background: color-mix(in srgb, var(--text-muted) 18%, transparent);
+}
+
+.xmd-cm-code-scrollbar.is-overflowing:hover::after,
+.xmd-cm-code-scrollbar.is-overflowing:focus-visible::after,
+.xmd-cm-code-scrollbar.is-overflowing.is-dragging::after {
+  background: color-mix(in srgb, var(--text-muted) 72%, transparent);
+}
+
+.xmd-cm-code-scrollbar:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+  outline: none;
+}
+
+.xmd-cm-code-preview-header {
+  align-items: center;
+  background: color-mix(in srgb, var(--xmd-code-bg) var(--code-block-opacity, 30%), var(--bg));
+  border: 1px solid var(--xmd-code-border);
+  border-bottom: 0;
+  border-radius: var(--xmd-code-radius) var(--xmd-code-radius) 0 0;
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: 4px;
+  /* Match the editor's 16px × 1.75 first-line box explicitly. Avoid `lh`
+     here: WKWebView can recompute it inconsistently as the overlay moves
+     between active code blocks. Must match CODE_CONTROLS_HEIGHT in
+     codeBlockPreview.ts. */
+  height: 28px;
+  line-height: 28px;
+  padding: 2px 6px 3px;
+  pointer-events: none;
+  position: absolute;
+  /* The plugin positions the header by its *right* edge: it writes the
+     anchor to `left` and this transform right-aligns the box on it, so the
+     language input growing or shrinking between measure passes never moves
+     the right edge. */
+  transform: translateX(-100%);
+  z-index: 2;
+}
+
+.xmd-cm-code-preview-header.is-inside {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 5px;
+}
+
+.xmd-cm-code-preview-header > * {
+  pointer-events: auto;
+}
+
+.xmd-cm-code-preview-header .xmd-cm-mermaid-preview-toggle {
+  border-right: 1px solid var(--xmd-code-border);
+  border-radius: 5px 0 0 5px;
+  margin-right: 2px;
+  padding-right: 6px;
+  width: 28px;
+}
+
+.xmd-cm-code-preview-header .xmd-cm-mermaid-preview-toggle[hidden] {
+  display: none;
+}
+
+.xmd-cm-code-preview-language {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  box-sizing: border-box;
+  color: var(--text-muted);
+  cursor: text;
+  font-family: var(--xmd-font-code, var(--crepe-font-code, var(--font-mono)));
+  font-size: 12px;
+  height: 22px;
+  line-height: 20px;
+  max-width: min(18ch, 40vw);
+  opacity: 0;
+  outline: none;
+  padding: 0 4px;
+  pointer-events: none;
+  text-transform: lowercase;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+/* `is-active` is toggled by CodeBlockScrollPlugin on the overlay header
+   itself while it is pinned to the active block (the old selector keyed off
+   the fence line's `xmd-cm-code-block-active` class, but the header no
+   longer lives inside the fence). */
+.xmd-cm-code-preview-header.is-active .xmd-cm-code-preview-language,
+.xmd-cm-code-preview-header:focus-within .xmd-cm-code-preview-language,
+.xmd-cm-code-preview-language:focus-visible {
+  color: var(--text);
+  opacity: 0.78;
+  pointer-events: auto;
+}
+
+.xmd-cm-code-preview-language:hover,
+.xmd-cm-code-preview-language:focus {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  opacity: 1;
+}
+
+.xmd-cm-code-language-menu {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 18%, transparent);
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  inset-inline-end: 26px;
+  line-height: 20px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px;
+  position: absolute;
+  top: 26px;
+  width: min(180px, calc(100vw - 32px));
+  z-index: 4;
+}
+
+.xmd-cm-code-language-menu[hidden] {
+  display: none;
+}
+
+.xmd-cm-code-language-option {
+  border-radius: 5px;
+  color: var(--text);
+  cursor: pointer;
+  display: block;
+  font-family: var(--xmd-font-code, var(--crepe-font-code, var(--font-mono)));
+  font-size: 12px;
+  overflow: hidden;
+  padding: 3px 7px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xmd-cm-code-language-option:hover,
+.xmd-cm-code-language-option.is-active {
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+}
+
+/* The JSON formatting button only exists on `json` fences, so it shares every
+   rule with copy rather than growing a second visual language beside it. */
+.xmd-cm-code-preview-copy,
+.xmd-cm-code-preview-format {
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 22px;
+  justify-content: center;
+  opacity: 0;
+  padding: 0;
+  pointer-events: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+  width: 22px;
+}
+
+.xmd-cm-code-preview-header.is-active .xmd-cm-code-preview-copy,
+.xmd-cm-code-preview-header:focus-within .xmd-cm-code-preview-copy,
+.xmd-cm-code-preview-copy:focus-visible,
+.xmd-cm-code-preview-header.is-active .xmd-cm-code-preview-format,
+.xmd-cm-code-preview-header:focus-within .xmd-cm-code-preview-format,
+.xmd-cm-code-preview-format:focus-visible {
+  opacity: 0.78;
+  pointer-events: auto;
+}
+
+.xmd-cm-code-preview-copy:hover,
+.xmd-cm-code-preview-format:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+  opacity: 1;
+}
+
+.xmd-cm-code-preview-copy:focus-visible,
+.xmd-cm-code-preview-format:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.xmd-cm-code-preview-format[hidden] {
+  display: none;
+}
+
+/* A parse failure keeps the button in place and turns it red for a moment;
+   the message itself lives in the title, like every other overlay control. */
+.xmd-cm-code-preview-format.is-error,
+.xmd-cm-code-preview-format.is-error:hover {
+  color: var(--danger, #c43d4d);
+  opacity: 1;
+}
+
+/* CM6's rectangle selection layer intentionally fills open line ranges to the
+   editor edges. Inside horizontally clipped code rows that escapes the card,
+   so use the browser selection while a range stays inside one code block.
+   Cross-block selections keep CM6 painting so selection survives scrolling. */
+.xmd-cm-editor .cm-editor.xmd-cm-native-code-selection .cm-selectionLayer {
+  display: none;
+}
