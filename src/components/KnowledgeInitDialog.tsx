@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { t } from '../lib/i18n'
 import { FolderOpen, Sparkles } from 'lucide-react'
 import { useModalFocus } from '../hooks/useModalFocus'
 import type { WorkspaceKnowledge } from '../hooks/useWorkspaceKnowledge'
@@ -21,8 +22,8 @@ export default function KnowledgeInitDialog({ knowledge }: { knowledge: Workspac
             <Sparkles size={23} />
           </span>
           <div>
-            <h2 id="knowledge-init-title">启用 AI 知识空间？</h2>
-            <p>允许本地 AI 工具检索、读取和修改此文件夹中的文档。</p>
+            <h2 id="knowledge-init-title">{t('启用 AI 知识空间？')}</h2>
+            <p>{t('允许本地 AI 工具检索、读取和修改此文件夹中的文档。')}</p>
           </div>
         </div>
         <div className="knowledge-init-path">
@@ -30,7 +31,7 @@ export default function KnowledgeInitDialog({ knowledge }: { knowledge: Workspac
           <span title={knowledge.promptRoot ?? ''}>{knowledge.promptRoot}</span>
         </div>
         <p className="knowledge-init-privacy">
-          文件仍保存在本地，不会由 ContextMD 自动上传。你可以随时撤销授权。
+          {t('文件仍保存在本地，不会由 ContextMD 自动上传。你可以随时撤销授权。')}
         </p>
         {knowledge.error && (
           <p role="alert" className="settings-error">
@@ -39,14 +40,14 @@ export default function KnowledgeInitDialog({ knowledge }: { knowledge: Workspac
         )}
         <div className="knowledge-init-actions">
           <button className="secondary-btn" disabled={knowledge.busy} onClick={knowledge.decline}>
-            暂不启用
+            {t('暂不启用')}
           </button>
           <button
             className="primary-btn"
             disabled={knowledge.busy}
             onClick={() => void knowledge.initialize()}
           >
-            {knowledge.busy ? '正在启用…' : '启用 AI'}
+            {knowledge.busy ? t('正在启用…') : t('启用 AI')}
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { t, tf } from './i18n'
 export interface Version {
   commit: string
   date: string
@@ -53,15 +54,15 @@ export function parseDocumentDiff(text: string) {
 export function versionLabel(version: Version, index: number): string {
   switch (version.message) {
     case 'ContextMD: manual snapshot':
-      return '手动保存'
+      return t('手动保存')
     case 'ContextMD: automatic archive':
-      return '自动归档'
+      return t('自动归档')
     case 'ContextMD: archive before restore':
-      return '恢复前归档'
+      return t('恢复前归档')
     case 'ContextMD: restore version':
-      return '恢复版本'
+      return t('恢复版本')
     default:
-      return index === 0 ? '最新版本' : '历史版本 · ' + (index + 1)
+      return index === 0 ? t('最新版本') : tf('历史版本 · {number}', { number: String(index + 1) })
   }
 }
 

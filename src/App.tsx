@@ -1,3 +1,4 @@
+import { knowledgeErrorMessage } from './lib/knowledgeError'
 import { invoke } from '@tauri-apps/api/core'
 import {
   useCallback,
@@ -827,7 +828,7 @@ export default function App(): JSX.Element {
     if (!path) return []
     return [
       {
-        label: '查看版本历史',
+        label: t('查看版本历史'),
         separatorBefore: true,
         onClick: () => {
           if (grant.gitMode === 'disabled') setSettingsSection('workspace')
@@ -835,7 +836,7 @@ export default function App(): JSX.Element {
         },
       },
       {
-        label: '保存版本快照',
+        label: t('保存版本快照'),
         onClick: () => {
           if (grant.gitMode !== 'auto') {
             setSettingsSection('workspace')
@@ -847,24 +848,24 @@ export default function App(): JSX.Element {
                 (tab) => tab.dirty && tab.path && isPathAtOrUnder(tab.path, grant.root),
               )
             ) {
-              await desktop.notify('工作区有未保存的修改，请先保存文档。')
+              await desktop.notify(t('工作区有未保存的修改，请先保存文档。'))
               return
             }
             if (
               !(await desktop.confirm(
-                '保存当前工作区内已落盘的所有文档变更？',
-                '保存版本快照',
-                '保存',
-                '取消',
+                t('保存当前工作区内已落盘的所有文档变更？'),
+                t('保存版本快照'),
+                t('保存'),
+                t('取消'),
               ))
             )
               return
             try {
               const commit = await invoke<string | null>('knowledge_snapshot', { id: grant.id })
               await knowledge.refresh()
-              await desktop.notify(commit ? '版本快照已保存' : '没有新增文档变更')
+              await desktop.notify(commit ? t('版本快照已保存') : t('没有新增文档变更'))
             } catch (reason) {
-              await desktop.notify(String((reason as { message?: string })?.message || reason))
+              await desktop.notify(knowledgeErrorMessage(reason))
             }
           })()
         },
@@ -875,7 +876,7 @@ export default function App(): JSX.Element {
     !isBrowserPreview && folder
       ? [
           {
-            label: '工作区设置',
+            label: t('工作区设置'),
             separatorBefore: true,
             onClick: () => setSettingsSection('workspace'),
           },

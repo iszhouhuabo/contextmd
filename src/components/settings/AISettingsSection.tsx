@@ -1,3 +1,5 @@
+import { getLang, t, tf } from '../../lib/i18n'
+import { knowledgeErrorMessage } from '../../lib/knowledgeError'
 import Select from '../Select'
 // SPDX-License-Identifier: GPL-3.0-only
 import { invoke } from '@tauri-apps/api/core'
@@ -33,7 +35,7 @@ export default function AISettingsSection({ knowledge }: { knowledge: WorkspaceK
     try {
       await task()
     } catch (reason) {
-      setError(String((reason as { message?: string })?.message || reason))
+      setError(knowledgeErrorMessage(reason))
     } finally {
       setBusy(false)
     }
@@ -57,24 +59,29 @@ export default function AISettingsSection({ knowledge }: { knowledge: WorkspaceK
           '\nargs = ' +
           JSON.stringify(args.slice(1))
   return (
-    <SettingsPage title="AI 与知识空间" description="管理本地 AI 工具接入和允许访问的知识空间。">
-      <SettingsCard title="已授权知识空间">
+    <SettingsPage
+      title={t('AI 与知识空间')}
+      description={t('管理本地 AI 工具接入和允许访问的知识空间。')}
+    >
+      <SettingsCard title={t('已授权知识空间')}>
         {!grant && (
           <div className="settings-row contextmd-setting-current">
             <div>
-              <strong>当前工作区</strong>
-              <small title={knowledge.root ?? ''}>{knowledge.root || '尚未打开文件夹'}</small>
+              <strong>{t('当前工作区')}</strong>
+              <small title={knowledge.root ?? ''}>{knowledge.root || t('尚未打开文件夹')}</small>
             </div>
-            <span className="contextmd-neutral-badge">普通工作区</span>
+            <span className="contextmd-neutral-badge">{t('普通工作区')}</span>
           </div>
         )}
         {knowledge.root && !grant && (
           <button className="secondary-btn" onClick={knowledge.requestInitialize}>
-            启用当前工作区
+            {t('启用当前工作区')}
           </button>
         )}
         <p className="settings-hint">
-          已授权 {info?.spaces.length ?? 0} 个空间。撤销只移除 AI 权限，文档和本地版本管理保持不变。
+          {tf('已授权 {count} 个空间。撤销只移除 AI 权限，文档和本地版本管理保持不变。', {
+            count: String(info?.spaces.length ?? 0),
+          })}
         </p>
         {info?.spaces.length ? (
           <div className="contextmd-grant-list">
@@ -84,7 +91,7 @@ export default function AISettingsSection({ knowledge }: { knowledge: WorkspaceK
                   <strong>{workspaceName(space.root)}</strong>
                   {space.id === grant?.id && (
                     <span className="contextmd-neutral-badge contextmd-current-label">
-                      当前工作区
+                      {t('当前工作区')}
                     </span>
                   )}
                   <small title={space.root}>{space.root}</small>
@@ -96,45 +103,46 @@ export default function AISettingsSection({ knowledge }: { knowledge: WorkspaceK
                     void action(async () => {
                       if (
                         !(await desktop.confirm(
-                          '撤销此空间的 MCP 访问权限？文件、历史及独立版本管理不会改变。',
-                          '撤销授权',
-                          '撤销',
-                          '取消',
+                          t('撤销此空间的 MCP 访问权限？文件、历史及独立版本管理不会改变。'),
+                          t('撤销授权'),
+                          getLang() === 'en' ? 'Revoke' : '撤销',
+                          t('取消'),
                         ))
                       )
                         return
                       await knowledge.revoke(space)
-                      setNotice('已撤销授权')
+                      setNotice(t('已撤销授权'))
                     })
                   }
                 >
-                  撤销
+                  {getLang() === 'en' ? 'Revoke' : '撤销'}
                 </button>
               </div>
             ))}
           </div>
         ) : (
-          <p className="contextmd-empty-state">暂无 AI 知识空间</p>
+          <p className="contextmd-empty-state">{t('暂无 AI 知识空间')}</p>
         )}
       </SettingsCard>
-      <SettingsCard title="连接 AI 编程工具">
+      <SettingsCard title={t('连接 AI 编程工具')}>
         <p className="settings-hint">
-          选择你的 AI
-          编程工具，复制配置并添加到客户端。仅允许访问上方已授权目录，关闭编辑器后仍可使用。
+          {t(
+            '选择你的 AI 编程工具，复制配置并添加到客户端。仅允许访问上方已授权目录，关闭编辑器后仍可使用。',
+          )}
         </p>
         <div className="settings-row contextmd-setting-current">
-          <strong>本地服务组件</strong>
+          <strong>{t('本地服务组件')}</strong>
           <span
             className={info?.mcpAvailable ? 'contextmd-active-badge' : 'contextmd-neutral-badge'}
           >
-            {info?.mcpAvailable ? '已找到' : '未找到'}
+            {info?.mcpAvailable ? t('已找到') : t('未找到')}
           </span>
         </div>
         <div className="settings-row">
-          <span className="settings-label">AI 客户端</span>
+          <span className="settings-label">{t('AI 客户端')}</span>
           <div className="settings-inline contextmd-mcp-controls">
             <Select
-              aria-label="AI 客户端"
+              aria-label={t('AI 客户端')}
               value={client}
               onValueChange={(nextValue) => setClient(nextValue as typeof client)}
             >
@@ -148,41 +156,41 @@ export default function AISettingsSection({ knowledge }: { knowledge: WorkspaceK
               onClick={() =>
                 void action(async () => {
                   await desktop.writeClipboardText(config)
-                  setNotice('配置已复制，请添加到客户端；尚未验证连接。')
+                  setNotice(t('配置已复制，请添加到客户端；尚未验证连接。'))
                 })
               }
             >
-              <Copy size={14} /> 复制配置
+              <Copy size={14} /> {t('复制配置')}
             </button>
           </div>
         </div>
         <div className="settings-row">
-          <span className="settings-label">客户端连接状态</span>
-          <span className="contextmd-neutral-badge">尚未验证</span>
+          <span className="settings-label">{t('客户端连接状态')}</span>
+          <span className="contextmd-neutral-badge">{t('尚未验证')}</span>
         </div>
         {info?.spaces.length ? (
           <details className="settings-disclosure">
-            <summary>查看配置内容</summary>
+            <summary>{t('查看配置内容')}</summary>
             <pre className="contextmd-config-preview">{config}</pre>
           </details>
         ) : (
-          <p className="contextmd-empty-state">请先启用至少一个 AI 知识空间。</p>
+          <p className="contextmd-empty-state">{t('请先启用至少一个 AI 知识空间。')}</p>
         )}
       </SettingsCard>
       <details className="settings-card contextmd-advanced-settings">
-        <summary>高级设置</summary>
+        <summary>{t('高级设置')}</summary>
         <p className="settings-hint">
-          知识空间的文档搜索会自动更新。如果 AI 检索结果异常，可在此检查和修复。
+          {t('知识空间的文档搜索会自动更新。如果 AI 检索结果异常，可在此检查和修复。')}
         </p>
-        <SettingRow label="知识空间">
+        <SettingRow label={t('知识空间')}>
           <Select
-            aria-label="管理知识空间"
+            aria-label={t('管理知识空间')}
             value={selectedId}
             onValueChange={(nextValue) => setSelectedId(nextValue)}
             disabled={!info?.spaces.length}
           >
             <option value="" disabled>
-              请选择已授权空间
+              {t('请选择已授权空间')}
             </option>
             {info?.spaces.map((s) => (
               <option value={s.id} key={s.id} title={s.root}>
@@ -211,15 +219,14 @@ export default function AISettingsSection({ knowledge }: { knowledge: WorkspaceK
                 })
                 setDiagnostic({
                   id: selected.id,
-                  text:
-                    '索引可读 · ' +
-                    response.result.indexed_documents +
-                    ' 篇文档；外部修改可能短暂滞后。',
+                  text: tf('索引可读 · {count} 篇文档；外部修改可能短暂滞后。', {
+                    count: String(response.result.indexed_documents),
+                  }),
                 })
               })
             }
           >
-            检查搜索状态
+            {t('检查搜索状态')}
           </button>
 
           <button
@@ -233,13 +240,13 @@ export default function AISettingsSection({ knowledge }: { knowledge: WorkspaceK
                 )
                 setDiagnostic({
                   id: selected!.id,
-                  text: '修复完成 · 检查 ' + result.examined + ' 篇文档',
+                  text: tf('修复完成 · 检查 {count} 篇文档', { count: String(result.examined) }),
                 })
-                setNotice('搜索索引已修复')
+                setNotice(t('搜索索引已修复'))
               })
             }
           >
-            修复搜索索引
+            {t('修复搜索索引')}
           </button>
         </div>
         {diagnostic?.id === selectedId && (

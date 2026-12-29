@@ -21,6 +21,16 @@
 
 Markdown 文件始终保存在本地。桌面编辑器与 MCP 共用文档，关闭编辑器后 AI 仍可使用本地 MCP。
 
+## 运行截图
+
+Linux 桌面应用中的示例项目工作区。
+
+![跨 Markdown 文档的全文搜索](docs/examples/full-text-search-zh-cn.png)
+
+![功能需求文档的 Git 历史与版本差异](docs/examples/git-history-diff-zh-cn.png)
+
+![Codex MCP 接入设置](docs/examples/mcp-client-settings-zh-cn.png)
+
 ## 快速开始
 
 ContextMD 目前处于 Beta 阶段（v0.1.0-beta.1）。可在 [GitHub Releases](https://github.com/iszhouhuabo/contextmd/releases) 查看可用下载，也可以从源码构建。

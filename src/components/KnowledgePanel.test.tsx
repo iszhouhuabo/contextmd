@@ -2,6 +2,8 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { setLang, type Lang } from '../lib/i18n'
+import WorkspaceSettingsSection from './settings/WorkspaceSettingsSection'
 import KnowledgePanel from './KnowledgePanel'
 import KnowledgeInitDialog from './KnowledgeInitDialog'
 import AISettingsSection from './settings/AISettingsSection'
@@ -17,6 +19,7 @@ vi.mock('../platform', () => ({
   desktop: { confirm: mocks.confirm, writeClipboardText: mocks.writeClipboardText },
 }))
 afterEach(() => {
+  setLang('zh')
   document.body.replaceChildren()
   localStorage.clear()
   vi.resetAllMocks()
@@ -96,6 +99,58 @@ describe('unified AI workspace', () => {
         servers: { contextmd: { command: ['/app/contextmd-mcp', '--config', '/app/config.json'] } },
       },
     })
+    await settledAct(() => app.unmount())
+  })
+  it('switches workspace controls and prompts between Chinese and English without authorizing a folder', async () => {
+    const grant = { id: 'notes', root: 'Notes', gitMode: 'manual', gitStatus: 'ready' }
+    mocks.invoke.mockResolvedValue({ spaces: [grant], mcpAvailable: true })
+    const host = document.createElement('div')
+    document.body.append(host)
+    const app = createRoot(host)
+    function Workspace({ folder }: { folder: string }) {
+      const knowledge = useWorkspaceKnowledge(folder, true)
+      return (
+        <>
+          <KnowledgePanel knowledge={knowledge} onOpenSettings={vi.fn()} />
+          {knowledge.promptRoot && <KnowledgeInitDialog knowledge={knowledge} />}
+          <AISettingsSection knowledge={knowledge} />
+          <WorkspaceSettingsSection knowledge={knowledge} onHistory={vi.fn()} />
+        </>
+      )
+    }
+    const render = async (lang: Lang, folder = 'Notes') => {
+      setLang(lang)
+      await settledAct(() => app.render(<Workspace folder={folder} />))
+    }
+    await render('zh')
+    expect(host.textContent).toContain('客户端连接状态')
+    await render('en')
+    expect(host.textContent).toContain('Not verified')
+    expect(host.textContent).toContain('Authorized spaces: 1')
+    expect(host.textContent).toContain('Repair search index')
+    expect(host.textContent).toContain('Workspace history')
+    expect(host.innerHTML).not.toMatch(/\p{Script=Han}/u)
+    mocks.confirm.mockResolvedValue(false)
+    const revoke = host.querySelector<HTMLButtonElement>('.settings-danger-btn')!
+    await settledAct(() => revoke.click())
+    expect(mocks.confirm).toHaveBeenCalledWith(
+      expect.stringContaining('Files, history and local version control will stay intact.'),
+      'Revoke access',
+      'Revoke',
+      'Cancel',
+    )
+    expect(mocks.invoke).not.toHaveBeenCalledWith('knowledge_revoke', expect.anything())
+    await render('en', 'Trail')
+    expect(host.textContent).toContain('search, read and edit documents')
+    expect(host.querySelector('[role=dialog]')?.textContent).toContain('revoke access at any time')
+    await settledAct(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    })
+    expect(host.querySelector('[role=dialog]')).toBeNull()
+    expect(mocks.invoke).not.toHaveBeenCalledWith('knowledge_authorize', expect.anything())
+    await render('zh')
+    expect(host.textContent).toContain('已授权 1 个空间')
+    expect(host.textContent).toContain('工作区历史')
     await settledAct(() => app.unmount())
   })
 })

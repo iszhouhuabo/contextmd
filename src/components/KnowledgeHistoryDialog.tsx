@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { getLang, t, tf } from '../lib/i18n'
+import { knowledgeErrorMessage } from '../lib/knowledgeError'
 import { invoke } from '@tauri-apps/api/core'
 import { useEffect, useState } from 'react'
 import { History, Maximize2, Minimize2, X } from 'lucide-react'
@@ -34,8 +36,7 @@ export default function KnowledgeHistoryDialog({
   const [notice, setNotice] = useState('')
   const [reload, setReload] = useState(0)
   const [expanded, setExpanded] = useState(false)
-  const report = (reason: unknown) =>
-    setError(String((reason as { message?: string })?.message || reason))
+  const report = (reason: unknown) => setError(knowledgeErrorMessage(reason))
   useEffect(() => {
     let current = true
     setBusy(true)
@@ -69,27 +70,26 @@ export default function KnowledgeHistoryDialog({
     }
   }
   async function restore(version: Version) {
-    if (isDirty()) throw new Error('此文档有未保存的修改，请先保存再恢复。')
+    if (isDirty()) throw new Error(t('此文档有未保存的修改，请先保存再恢复。'))
     const expected = await invoke<string | null>('knowledge_restore_revision', {
       id: grant.id,
       path,
     })
     if (
       !(await desktop.confirm(
-        '将「' +
-          path +
-          '」恢复至 ' +
-          versionDate(version) +
-          ' 的内容？当前已保存内容会先归档，恢复后生成新的版本。',
-        '恢复历史版本',
-        '恢复',
-        '取消',
+        tf('将「{path}」恢复至 {date} 的内容？当前已保存内容会先归档，恢复后生成新的版本。', {
+          path: path ?? '',
+          date: versionDate(version),
+        }),
+        t('恢复历史版本'),
+        getLang() === 'en' ? 'Restore' : '恢复',
+        t('取消'),
       ))
     )
       return
-    if (isDirty()) throw new Error('此文档有未保存的修改，请先保存再恢复。')
+    if (isDirty()) throw new Error(t('此文档有未保存的修改，请先保存再恢复。'))
     await invoke('knowledge_restore', { id: grant.id, path, commit: version.commit, expected })
-    setNotice('已恢复，并保留恢复前的版本。')
+    setNotice(t('已恢复，并保留恢复前的版本。'))
     await onRefresh()
     setReload((n) => n + 1)
   }
@@ -101,15 +101,20 @@ export default function KnowledgeHistoryDialog({
     >
       <header className="modal-header">
         <span id="knowledge-history-title">
-          <History size={16} /> 版本历史
+          <History size={16} /> {t('版本历史')}
         </span>
-        <button className="icon-btn sm" disabled={busy} aria-label="关闭版本历史" onClick={onClose}>
+        <button
+          className="icon-btn sm"
+          disabled={busy}
+          aria-label={t('关闭版本历史')}
+          onClick={onClose}
+        >
           <X size={16} />
         </button>
       </header>
       <div className="contextmd-history-content">
         <p className="contextmd-history-path" title={path ?? grant.root}>
-          {path ?? '整个工作区'}
+          {path ?? t('整个工作区')}
         </p>
         {error && (
           <p role="alert" className="settings-error">
@@ -117,8 +122,8 @@ export default function KnowledgeHistoryDialog({
           </p>
         )}
         {notice && <p role="status">{notice}</p>}
-        {busy && <p role="status">正在读取或保存版本…</p>}
-        {!busy && !error && !versions.length && <p>还没有历史版本。</p>}
+        {busy && <p role="status">{t('正在读取或保存版本…')}</p>}
+        {!busy && !error && !versions.length && <p>{t('还没有历史版本。')}</p>}
         <div className="contextmd-history-list">
           {versions.map((v, i) => (
             <article key={v.commit}>
@@ -134,7 +139,7 @@ export default function KnowledgeHistoryDialog({
                     onClick={() =>
                       void action(async () => {
                         setDetail({
-                          title: '文档版本 · ' + versionDate(v),
+                          title: tf('文档版本 · {date}', { date: versionDate(v) }),
                           kind: 'document',
                           text: await invoke<string>('knowledge_version', {
                             id: grant.id,
@@ -145,7 +150,7 @@ export default function KnowledgeHistoryDialog({
                       })
                     }
                   >
-                    查看
+                    {t('查看')}
                   </button>
                   {versions[i + 1] && (
                     <button
@@ -154,7 +159,7 @@ export default function KnowledgeHistoryDialog({
                       onClick={() =>
                         void action(async () => {
                           setDetail({
-                            title: '与前一版本对比',
+                            title: t('与前一版本对比'),
                             kind: 'diff',
                             text: await invoke<string>('knowledge_diff', {
                               id: grant.id,
@@ -166,7 +171,7 @@ export default function KnowledgeHistoryDialog({
                         })
                       }
                     >
-                      对比
+                      {t('对比')}
                     </button>
                   )}
                   {grant.gitMode === 'auto' && (
@@ -175,7 +180,7 @@ export default function KnowledgeHistoryDialog({
                       disabled={busy}
                       onClick={() => void action(() => restore(v))}
                     >
-                      恢复
+                      {getLang() === 'en' ? 'Restore' : '恢复'}
                     </button>
                   )}
                 </div>
@@ -194,7 +199,7 @@ export default function KnowledgeHistoryDialog({
                 onClick={() => setExpanded((value) => !value)}
               >
                 {expanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-                {expanded ? '还原大小' : '展开查看'}
+                {expanded ? t('还原大小') : t('展开查看')}
               </button>
             </div>
             {detail.kind === 'diff' ? (
@@ -211,12 +216,12 @@ export default function KnowledgeHistoryDialog({
 
 function DocumentDiff({ text }: { text: string }) {
   const { lines, added, removed } = parseDocumentDiff(text)
-  if (!lines.length) return <p className="settings-hint">没有可显示的文本行差异。</p>
+  if (!lines.length) return <p className="settings-hint">{t('没有可显示的文本行差异。')}</p>
   return (
-    <div className="contextmd-diff" aria-label="文档差异">
+    <div className="contextmd-diff" aria-label={t('文档差异')}>
       <div className="contextmd-diff-summary">
-        <span className="diff-add">＋ {added} 行</span>
-        <span className="diff-remove">－ {removed} 行</span>
+        <span className="diff-add">＋ {lineCount(added)}</span>
+        <span className="diff-remove">－ {lineCount(removed)}</span>
       </div>
       <div className="contextmd-diff-lines" tabIndex={0}>
         {lines.map((line, i) => (
@@ -224,7 +229,15 @@ function DocumentDiff({ text }: { text: string }) {
             <span className="diff-number">{line.before ?? ''}</span>
             <span className="diff-number">{line.after ?? ''}</span>
             <span
-              aria-label={line.kind === 'add' ? '新增' : line.kind === 'remove' ? '删除' : '上下文'}
+              aria-label={
+                line.kind === 'add'
+                  ? t('新增')
+                  : line.kind === 'remove'
+                    ? getLang() === 'en'
+                      ? 'Removed'
+                      : '删除'
+                    : t('上下文')
+              }
             >
               {line.kind === 'add' ? '+' : line.kind === 'remove' ? '−' : ' '}
             </span>
@@ -234,4 +247,8 @@ function DocumentDiff({ text }: { text: string }) {
       </div>
     </div>
   )
+}
+
+function lineCount(count: number) {
+  return count === 1 ? t('1 行') : tf('{count} 行', { count: String(count) })
 }

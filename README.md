@@ -21,6 +21,16 @@ A local-first Markdown workspace for AI coding. Keep requirements, technical des
 
 Your Markdown files stay on your device. The editor and MCP use the same files, and the MCP server works even when the desktop application is closed.
 
+## Screenshots
+
+A sample project workspace in the Linux desktop app.
+
+![Full-text search across Markdown documents](docs/examples/full-text-search-en.png)
+
+![Git history and changes to Requirements.md](docs/examples/git-history-diff-en.png)
+
+![MCP configuration for Codex](docs/examples/mcp-client-settings-en.png)
+
 ## Getting started
 
 ContextMD is in beta (v0.1.0-beta.1). See [GitHub Releases](https://github.com/iszhouhuabo/contextmd/releases) for available downloads, or build from source.

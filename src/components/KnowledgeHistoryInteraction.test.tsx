@@ -2,6 +2,8 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { setLang } from '../lib/i18n'
+import { knowledgeErrorMessage } from '../lib/knowledgeError'
 import KnowledgeHistoryDialog from './KnowledgeHistoryDialog'
 
 const mocks = vi.hoisted(() => ({ invoke: vi.fn(), confirm: vi.fn() }))
@@ -14,6 +16,7 @@ const path = 'spaces/project-beta/需求.md'
 const date = '2026-12-26T12:30:42+08:00'
 const grant = { id: 'space', root: '/docs', gitMode: 'auto' as const, gitStatus: 'ready' as const }
 afterEach(() => {
+  setLang('zh')
   document.body.replaceChildren()
   vi.resetAllMocks()
 })
@@ -100,5 +103,41 @@ describe('history restore interaction', () => {
     })
     expect(refresh).toHaveBeenCalledOnce()
     act(() => app.unmount())
+  })
+  it('translates the diff and restore confirmation without altering the document path', async () => {
+    setLang('en')
+    const { host, app, click } = await mount(() => false)
+    expect(host.textContent).toContain('Manual snapshot')
+    expect(host.textContent).toContain('Version 2')
+    await click('Compare')
+    expect(host.querySelector('[aria-label="Document diff"]')?.textContent).toContain('＋ 1 line')
+    expect(host.innerHTML.split(path).join('')).not.toMatch(/\p{Script=Han}/u)
+    mocks.confirm.mockResolvedValue(false)
+    await click('Restore')
+    expect(mocks.confirm).toHaveBeenCalledWith(
+      'Restore “' +
+        path +
+        '” to its contents on 2026-12-26 12:30:42? The current saved contents will be archived first. Restoring creates a new version.',
+      'Restore previous version',
+      'Restore',
+      'Cancel',
+    )
+    expect(mocks.invoke).not.toHaveBeenCalledWith('knowledge_restore', expect.anything())
+    act(() => app.unmount())
+  })
+  it('keeps native error details intact in both languages', () => {
+    const message = '未授权访问该路径：' + path
+    setLang('en')
+    expect(knowledgeErrorMessage({ message })).toBe(
+      'Access to this path is not authorized: ' + path,
+    )
+    expect(
+      knowledgeErrorMessage({ message: '文件已被其他程序修改，请重新加载、比较差异或确认覆盖' }),
+    ).toContain('confirm the overwrite')
+    expect(knowledgeErrorMessage(new Error('无法解析应用目录: EACCES'))).toBe(
+      'Could not resolve the application folder: EACCES',
+    )
+    setLang('zh')
+    expect(knowledgeErrorMessage({ message })).toBe(message)
   })
 })

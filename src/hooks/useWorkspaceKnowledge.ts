@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { tf } from '../lib/i18n'
+import { knowledgeErrorMessage } from '../lib/knowledgeError'
 import { invoke } from '@tauri-apps/api/core'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -83,7 +85,7 @@ export function useWorkspaceKnowledge(root: string | null, enabled: boolean) {
       if (n === generation.current) {
         setInfo(undefined)
         setCheckedRoot(requestedRoot)
-        setError(String((reason as { message?: string })?.message || reason))
+        setError(knowledgeErrorMessage(reason))
       }
     }
   }, [enabled])
@@ -118,12 +120,11 @@ export function useWorkspaceKnowledge(root: string | null, enabled: boolean) {
         await invoke('knowledge_rebuild', { id: result.id })
       } catch (reason) {
         setError(
-          '空间已初始化，但索引重建失败：' +
-            String((reason as { message?: string })?.message || reason),
+          tf('空间已初始化，但索引重建失败：{error}', { error: knowledgeErrorMessage(reason) }),
         )
       }
     } catch (reason) {
-      setError(String((reason as { message?: string })?.message || reason))
+      setError(knowledgeErrorMessage(reason))
     } finally {
       setBusy(false)
     }
